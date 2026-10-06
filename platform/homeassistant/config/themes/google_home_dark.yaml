@@ -1,0 +1,22 @@
+Google Home Dark:
+  primary-color: '#ffffff'
+  accent-color: '#4285f4'
+  background-color: '#000000'
+  card-background-color: 'rgba(35,35,40,0.9)'
+  primary-text-color: '#ffffff'
+  secondary-text-color: '#aaaaaa'
+  paper-item-icon-color: '#8ab4f8'
+  divider-color: 'rgba(255,255,255,0.12)'
+  ha-card-border-radius: '24px'
+  ha-card-box-shadow: '0 4px 12px rgba(0,0,0,0.6)'
+  ha-font-family-body: "'JetBrains Mono', monospace"
+
+  # Bubble Card globals (v3 reads these with fallbacks). Centralises the
+  # background/radius/shadow that used to be repeated on every bubble card.
+  bubble-border-radius: '24px'
+  bubble-main-background-color: 'rgba(35,35,40,0.85)'
+  bubble-box-shadow: '0 4px 8px rgba(0,0,0,0.4)'
+  modes:
+    dark:
+      primary-background-color: '#000000'
+      secondary-background-color: '#202124'

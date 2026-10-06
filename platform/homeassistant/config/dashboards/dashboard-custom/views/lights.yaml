@@ -1,0 +1,362 @@
+path: lights
+title: Lights
+theme: "Google Home Dark"
+hide_header: true
+hide_sidebar: true
+
+type: sections
+max_columns: 1
+sections:
+  - type: grid
+    cards:
+
+      #################################################
+      #                    POP-UPS                   #
+      #################################################
+      # --- Living Room Pop-up ---
+
+      - type: custom:bubble-card
+        card_type: pop-up
+        hash: '#livingroom'
+        icon: mdi:lightbulb-on-outline
+        name: Living Room Lights
+        cards:
+          - type: custom:light-entity-card
+            entity: light.summer
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+          - type: custom:light-entity-card
+            entity: light.donna
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+          - type: custom:light-entity-card
+            entity: light.living_room_strip_1
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+          - type: custom:light-entity-card
+            entity: light.living_room_strip_2
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+
+      # --- Bedroom Pop-up ---
+
+      - type: custom:bubble-card
+        card_type: pop-up
+        hash: '#bedroom'
+        name: Bedroom Lights
+        icon: mdi:lightbulb-on-outline
+        cards:
+          - type: custom:light-entity-card
+            entity: light.largest
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+          - type: custom:light-entity-card
+            entity: light.smallest
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+
+      # --- Kitchen Pop-up ---
+
+      - type: custom:bubble-card
+        card_type: pop-up
+        hash: '#kitchen'
+        icon: mdi:lightbulb-on-outline
+        name: Kitchen Lights
+        cards:
+          - type: custom:light-entity-card
+            entity: light.kitchen
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+
+      # --- Nala’s Room Pop-up ---
+
+      - type: custom:bubble-card
+        card_type: pop-up
+        hash: '#nala'
+        name: Nala’s Lights
+        icon: mdi:lightbulb-on-outline
+        cards:
+          - type: custom:light-entity-card
+            entity: light.little
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+          - type: custom:light-entity-card
+            entity: light.bind
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+
+      # --- Rosa’s Room Pop-up ---
+
+      - type: custom:bubble-card
+        card_type: pop-up
+        hash: '#rosa'
+        name: Rosa’s Lights
+        icon: mdi:lightbulb-on-outline
+        cards:
+          - type: custom:light-entity-card
+            entity: light.rosa
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+
+      # --- Bathroom Pop-up ---
+
+      - type: custom:bubble-card
+        card_type: pop-up
+        icon: mdi:lightbulb-on-outline
+        hash: '#bathroom'
+        name: Bathroom Lights
+        cards:    
+          - type: custom:light-entity-card
+            entity: light.bathroom
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+
+      # --- Stairway Pop-up ---
+
+      - type: custom:bubble-card
+        card_type: pop-up
+        icon: mdi:lightbulb-on-outline
+        hash: '#stairs'
+        name: Stair Lights
+        cards:
+          - type: custom:light-entity-card
+            entity: light.stairs
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+          - type: custom:light-entity-card
+            entity: light.landing
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+          - type: custom:light-entity-card
+            entity: light.large
+            persist_features: true
+            color_picker: true
+            color_temp: true
+            brightness: true
+
+      #################################################
+      #                NORMAL UI BELOW                #
+      #################################################
+      # --- Back Button ---
+
+      - type: horizontal-stack
+        cards:
+          - type: custom:button-card
+            icon: mdi:arrow-left
+            show_name: false
+            styles:
+              card:
+                - width: 36px
+                - height: 36px
+                - border-radius: 50%
+                - margin: 4px
+                - background: rgba(45,45,50,0.9)
+            tap_action:
+              action: navigate
+              navigation_path: /dashboard-custom/home
+
+      # ===== Light Groups =====
+
+      - type: custom:bubble-card
+        card_type: separator
+        name: Light Groups - Select icon for more
+        icon: mdi:lightbulb-multiple
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: light.all_lights  
+        grid_options:
+          columns: 6
+        name: All Lights
+        icon: mdi:lightbulb-multiple
+        show_state: false
+        show_name: true
+        styles: |
+          :host {
+            --bubble-button-accent-color: #87CEEB;
+          }
+          .is-on {
+            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-button-box-shadow: 0 0 20px 5px rgba(135,206,235,0.6);
+          }
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: light.living_room_lights  # CORRECTED
+        grid_options:
+          columns: 6
+        icon: mdi:lightbulb-multiple
+        show_state: false
+        show_name: true
+        styles: |
+          :host {
+            --bubble-button-accent-color: #4285F4;
+          }
+          .is-on {
+            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-button-box-shadow: 0 0 20px 5px rgba(66,133,244,0.6);
+            --bubble-icon-color: #4285F4;
+          }
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: light.rosa_s_room_lights 
+        grid_options:
+          columns: 6
+        icon: mdi:lightbulb-multiple
+        show_state: false
+        show_name: true
+        styles: |
+          :host {
+            --bubble-button-accent-color: #FF69B4;
+          }
+          .is-on {
+            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-button-box-shadow: 0 0 20px 5px rgba(255,105,180,0.6);
+            --bubble-icon-color: #FF69B4;
+          }
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: light.stairway_lights 
+        grid_options:
+          columns: 6
+        icon: mdi:lightbulb-multiple
+        show_state: false
+        show_name: true
+        styles: |
+          :host {
+            --bubble-button-accent-color: #34A853;
+          }
+          .is-on {
+            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-button-box-shadow: 0 0 20px 5px rgba(52,168,83,0.6);
+            --bubble-icon-color: #34A853;
+          }
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        hash: '#nala'
+        entity: light.nala_s_room_lights 
+        grid_options:
+          columns: 6
+        icon: mdi:lightbulb-multiple
+        show_state: false
+        show_name: true
+        styles: |
+          :host {
+            --bubble-button-accent-color: #9C27B0;
+          }
+          .is-on {
+            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-button-box-shadow: 0 0 20px 5px rgba(156,39,176,0.6);
+            --bubble-icon-color: #9C27B0;
+          }
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: light.bathroom_light 
+        grid_options:
+          columns: 6
+        icon: mdi:lightbulb-multiple
+        show_state: false
+        show_name: true
+        styles: |
+          :host {
+            --bubble-button-accent-color: #303F9F;
+          }
+          .is-on {
+            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-button-box-shadow: 0 0 20px 5px rgba(48,63,159,0.6);
+            --bubble-icon-color: #303F9F;
+          } 
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: light.kitchen_light_group 
+        grid_options:
+          columns: 6
+        icon: mdi:lightbulb-multiple
+        show_state: false
+        show_name: true
+        styles: |
+          :host {
+            --bubble-button-accent-color: #EA4335;
+          }
+          .is-on {
+            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-button-box-shadow: 0 0 20px 5px rgba(234,67,53,0.6);
+            --bubble-icon-color: #EA4335;
+          }
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: light.bedroom_light_group 
+        grid_options:
+          columns: 6
+        icon: mdi:lightbulb-multiple
+        show_state: false
+        show_name: true
+        styles: |
+          :host {
+            --bubble-button-accent-color: #EA4335;
+          }
+          .is-on {
+            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-button-box-shadow: 0 0 20px 5px rgba(234,67,53,0.6);
+            --bubble-icon-color: #EA4335;
+          }
+
+      # --- Room Navigation ---
+
+      - type: custom:bubble-card
+        card_type: horizontal-buttons-stack
+        highlight_current_view: true
+        1_link: '#livingroom'
+        2_link: '#stairs'
+        3_link: '#bedroom'
+        4_link: '#kitchen'
+        5_link: '#nala'
+        6_link: '#rosa'
+        7_link: '#bathroom'
+        1_icon: mdi:sofa
+        2_icon: mdi:stairs
+        3_icon: mdi:bed
+        4_icon: mdi:stove
+        5_icon: mdi:gamepad
+        6_icon: mdi:flower
+        7_icon: mdi:shower

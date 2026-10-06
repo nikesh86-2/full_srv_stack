@@ -17,6 +17,7 @@ platform/homeassistant/config/*.db-shm
 platform/homeassistant/config/*.db-wal
 platform/homeassistant/config/*.log
 platform/homeassistant/config/*.log.*
+platform/homeassistant/config/*.db.corrupt.*
 platform/homeassistant/config/core.*
 platform/homeassistant/config/secrets.yaml
 
@@ -24,7 +25,7 @@ platform/homeassistant/config/secrets.yaml
 platform/homeassistant/config/bin/
 platform/homeassistant/config/include/
 platform/homeassistant/config/lib/
-platform/homeassistant/config/lib64/
+platform/homeassistant/config/lib64
 platform/homeassistant/config/pyvenv.cfg
 platform/homeassistant/piper-data/
 platform/homeassistant/whisper-data/
@@ -33,6 +34,12 @@ platform/homeassistant/.git*
 # TTS, Images, Temp
 platform/homeassistant/config/tts/
 platform/homeassistant/config/image/
+platform/homeassistant/config/.cache/
+
+# HACS-managed / re-installable frontend & integrations (not IaC)
+platform/homeassistant/config/custom_components/
+platform/homeassistant/config/www/community/
+platform/homeassistant/config/deps/
 
 # ==========================
 # Music Assistant Internals
@@ -48,7 +55,13 @@ platform/homeassistant/ma-config/data/.ha_run.lock
 # Docker Configs & Secrets
 # ==========================
 **/data
-**/config
+# Docker service `config` dirs, listed explicitly so the Home Assistant
+# config tree (below) is NOT ignored and can be version-controlled.
+/apps/nextcloud/nextcloud/config
+/apps/nextcloud/nextcloud/resources/config
+/homeasistant/config
+/media/media-stack/audiobookshelf/config
+/tools/homepage/config
 **/letsencrypt
 **/vpn-config
 **/slskd-config
