@@ -1,6 +1,5 @@
 path: radiators
 title: Radiators
-theme: "Google Home Dark"
 hide_header: true
 hide_sidebar: true
 
@@ -196,19 +195,58 @@ sections:
             show_name: false
             styles:
               card:
-                - width: 36px
-                - height: 36px
+                - width: 44px
+                - height: 44px
                 - border-radius: 50%
                 - margin: 4px
-                - background: rgba(45,45,50,0.9)
+                - background: color-mix(in srgb, var(--primary-text-color, #fff) 10%, transparent)
+                - color: var(--primary-text-color, #fff)
             tap_action:
               action: navigate
               navigation_path: /dashboard-custom/home
 
       - type: custom:bubble-card
+        card_type: sub-buttons
+        hide_main_background: true
+        rows: 1
+        sub_button:
+          main: []
+          bottom:
+            - name: Living Room
+              icon: mdi:sofa
+              tap_action:
+                action: navigate
+                navigation_path: '#livingroom'
+            - name: Bedroom
+              icon: mdi:bed
+              tap_action:
+                action: navigate
+                navigation_path: '#bedroom'
+            - name: Kitchen
+              icon: mdi:stove
+              tap_action:
+                action: navigate
+                navigation_path: '#kitchen'
+            - name: Nala
+              icon: mdi:gamepad
+              tap_action:
+                action: navigate
+                navigation_path: '#nala'
+            - name: Rosa
+              icon: mdi:flower
+              tap_action:
+                action: navigate
+                navigation_path: '#rosa'
+        styles: |
+          .bubble-sub-button { background: color-mix(in srgb, var(--accent-climate, #FF5252) 16%, transparent) !important; }
+          .bubble-sub-button-icon { color: var(--accent-climate, #FF5252) !important; }
+
+      - type: custom:bubble-card
         card_type: separator
         name: Heating Control - Select icon for more
         icon: mdi:radiator
+        styles: |
+          .bubble-line { background: var(--accent-climate, #FF5252) !important; opacity: 0.5 !important; }
 
       # --- Nest Main Control ---
       - type: custom:bubble-card
@@ -241,36 +279,190 @@ sections:
       - type: vertical-stack
         cards:
 
-          # Temperature & Humidity Graph
-          - type: custom:mini-graph-card
-            name: Temperature & Humidity
-            animate: true
-            hours_to_show: 24
-            points_per_hour: 6
-            line_width: 2
-            show:
-              legend: true
-            entities:
-              - entity: sensor.living_room_temperature
-                name: Living Room Temp
-                color: '#FF0000'
+          # --- Climate now (at a glance) ---
+          - type: custom:bubble-card
+            card_type: separator
+            name: Climate Now
+            icon: mdi:thermometer-lines
+
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: sensor.living_room_temperature
+            name: Living Room
+            icon: mdi:sofa
+            show_state: true
+            tap_action:
+              action: navigate
+              navigation_path: '#livingroom'
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#livingroom'
+            sub_button:
               - entity: sensor.living_room_humidity
-                name: Living Room Humidity
-                color: '#4285F4'
-                y_axis: secondary
-              - entity: sensor.temp_sensor_temperature
-                name: Rosa Temp
-                color: '#F28500'
-              - entity: sensor.temp_sensor_humidity
-                name: Rosa Humidity
-                color: '#00FFFF'
-                y_axis: secondary
-            card_mod:
-              style: |
-                ha-card {
-                  width: 100% !important;
-                  max-width: none !important;
-                }
+                icon: mdi:water-percent
+                show_name: false
+                show_background: false
+                state_content: state
+                tap_action:
+                  action: navigate
+                  navigation_path: '#livingroom'
+              - entity: climate.living_room_thermostat
+                icon: mdi:thermometer
+                show_name: false
+                state_background: true
+                state_content: temperature
+                tap_action:
+                  action: navigate
+                  navigation_path: '#livingroom'
+            styles: |
+              .bubble-icon-container {
+                background: ${ parseFloat(state) <= 12.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+              }
+              .bubble-icon {
+                color: ${ parseFloat(state) <= 12.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
+              }
+
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: sensor.temperature_humidity_sensor_temperature
+            name: Bedroom
+            icon: mdi:bed
+            show_state: true
+            tap_action:
+              action: navigate
+              navigation_path: '#bedroom'
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#bedroom'
+            sub_button:
+              - entity: sensor.temperature_humidity_sensor_humidity
+                icon: mdi:water-percent
+                show_name: false
+                show_background: false
+                state_content: state
+                tap_action:
+                  action: navigate
+                  navigation_path: '#bedroom'
+              - entity: climate.bedroom_stat
+                icon: mdi:thermometer
+                show_name: false
+                state_background: true
+                state_content: temperature
+                tap_action:
+                  action: navigate
+                  navigation_path: '#bedroom'
+            styles: |
+              .bubble-icon-container {
+                background: ${ parseFloat(state) <= 12.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+              }
+              .bubble-icon {
+                color: ${ parseFloat(state) <= 12.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
+              }
+
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: sensor.temperature_humidity_sensor_temperature_2
+            name: Rosa's Room
+            icon: mdi:flower
+            show_state: true
+            tap_action:
+              action: navigate
+              navigation_path: '#rosa'
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#rosa'
+            sub_button:
+              - entity: sensor.temperature_humidity_sensor_humidity_2
+                icon: mdi:water-percent
+                show_name: false
+                show_background: false
+                state_content: state
+                tap_action:
+                  action: navigate
+                  navigation_path: '#rosa'
+              - entity: climate.rosa_thermostat
+                icon: mdi:thermometer
+                show_name: false
+                state_background: true
+                state_content: temperature
+                tap_action:
+                  action: navigate
+                  navigation_path: '#rosa'
+            styles: |
+              .bubble-icon-container {
+                background: ${ parseFloat(state) <= 12.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+              }
+              .bubble-icon {
+                color: ${ parseFloat(state) <= 12.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
+              }
+
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: climate.kitchen_thermostat
+            name: Kitchen
+            icon: mdi:stove
+            state_content: current_temperature
+            tap_action:
+              action: navigate
+              navigation_path: '#kitchen'
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#kitchen'
+            sub_button:
+              - entity: climate.kitchen_thermostat
+                icon: mdi:thermometer
+                show_name: false
+                state_background: true
+                state_content: temperature
+                tap_action:
+                  action: navigate
+                  navigation_path: '#kitchen'
+            styles: |
+              .bubble-icon-container {
+                background: ${ hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature <= 12.5 ? 'rgba(66,133,244,0.28)' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature < 18 ? 'rgba(244,196,48,0.24)' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+              }
+              .bubble-icon {
+                color: ${ hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature <= 12.5 ? '#4285F4' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature < 18 ? '#E0A800' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature > 23 ? '#EA4335' : '#34A853' } !important;
+              }
+
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: climate.nala_thermostat
+            name: Nala's Room
+            icon: mdi:gamepad
+            state_content: current_temperature
+            tap_action:
+              action: navigate
+              navigation_path: '#nala'
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#nala'
+            sub_button:
+              - entity: climate.nala_thermostat
+                icon: mdi:thermometer
+                show_name: false
+                state_background: true
+                state_content: temperature
+                tap_action:
+                  action: navigate
+                  navigation_path: '#nala'
+            styles: |
+              .bubble-icon-container {
+                background: ${ hass.states['climate.nala_thermostat']?.attributes?.current_temperature <= 12.5 ? 'rgba(66,133,244,0.28)' : hass.states['climate.nala_thermostat']?.attributes?.current_temperature < 18 ? 'rgba(244,196,48,0.24)' : hass.states['climate.nala_thermostat']?.attributes?.current_temperature > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+              }
+              .bubble-icon {
+                color: ${ hass.states['climate.nala_thermostat']?.attributes?.current_temperature <= 12.5 ? '#4285F4' : hass.states['climate.nala_thermostat']?.attributes?.current_temperature < 18 ? '#E0A800' : hass.states['climate.nala_thermostat']?.attributes?.current_temperature > 23 ? '#EA4335' : '#34A853' } !important;
+              }
 
           # Dehumidifier Button
           - type: custom:bubble-card
@@ -288,10 +480,10 @@ sections:
                   action: toggle
             styles: |
               .bubble-button-card-container {
-                background: rgba(40, 40, 40, 0.9) !important;
+                background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
               }
               .bubble-name, .bubble-state {
-                color: #ffffff !important;
+                color: var(--primary-text-color, #ffffff) !important;
               }
 
           # Multi-Room Heating Status Card
@@ -300,8 +492,8 @@ sections:
             name: Heating
             icon: mdi:fire
             tap_action:
-              action: call-service
-              service: script.toggle_heating
+              action: perform-action
+              perform_action: script.toggle_heating
             show_icon: true
             show_state: false
             show_label: true
@@ -342,29 +534,51 @@ sections:
                 color: gray
             styles:
               card:
-                - font-size: 15px
+                - font-size: 13px
                 - white-space: normal
                 - text-align: left
                 - padding: 12px
                 - border-radius: 16px
                 - box-shadow: 0 4px 8px rgba(0,0,0,0.4)
-                - background: rgba(35,35,40,0.9)
+                - background: var(--ha-card-background, var(--card-background-color, #fff))
                 - transition: all 0.3s ease
               icon:
                 - width: 42px
                 - height: 42px
 
-      # --- Room Navigation ---
+      # --- Page Navigation (global footer) ---
       - type: custom:bubble-card
         card_type: horizontal-buttons-stack
         highlight_current_view: true
-        1_link: '#livingroom'
-        2_link: '#bedroom'
-        3_link: '#kitchen'
-        4_link: '#nala'
-        5_link: '#rosa'
-        1_icon: mdi:sofa
-        2_icon: mdi:bed
-        3_icon: mdi:stove
-        4_icon: mdi:gamepad
-        5_icon: mdi:flower
+        1_name: Home
+        2_name: Lights
+        3_name: Climate
+        4_name: Media
+        5_name: Plugs
+        6_name: Pi-Hole
+        1_link: /dashboard-custom/home
+        2_link: /dashboard-custom/lights
+        3_link: /dashboard-custom/radiators
+        4_link: /dashboard-custom/media
+        5_link: /dashboard-custom/plugs
+        6_link: /dashboard-custom/pihole
+        1_icon: mdi:home
+        2_icon: mdi:lightbulb
+        3_icon: mdi:radiator
+        4_icon: mdi:cast-audio-variant
+        5_icon: mdi:power-socket-uk
+        6_icon: mdi:pi-hole
+        styles: |
+          .bubble-button-1 > .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
+          .bubble-button-2 > .bubble-icon { color: var(--accent-lights, #87CEEB) !important; }
+          .bubble-button-3 > .bubble-icon { color: var(--accent-climate, #FF6B6B) !important; }
+          .bubble-button-4 > .bubble-icon { color: var(--accent-media, #34D399) !important; }
+          .bubble-button-5 > .bubble-icon { color: var(--accent-plugs, #F4C430) !important; }
+          .bubble-button-6 > .bubble-icon { color: var(--accent-pihole, #FF7B7B) !important; }
+          .bubble-button-1 > .bubble-background-color { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 12%, transparent) !important; }
+          .bubble-button-2 > .bubble-background-color { background: color-mix(in srgb, var(--accent-lights, #87CEEB) 12%, transparent) !important; }
+          .bubble-button-3 > .bubble-background-color { background: color-mix(in srgb, var(--accent-climate, #FF6B6B) 12%, transparent) !important; }
+          .bubble-button-4 > .bubble-background-color { background: color-mix(in srgb, var(--accent-media, #34D399) 12%, transparent) !important; }
+          .bubble-button-5 > .bubble-background-color { background: color-mix(in srgb, var(--accent-plugs, #F4C430) 12%, transparent) !important; }
+          .bubble-button-6 > .bubble-background-color { background: color-mix(in srgb, var(--accent-pihole, #FF7B7B) 12%, transparent) !important; }
+

@@ -5,7 +5,7 @@ lovelace:
   mode: yaml
   resources:
     - url: /hacsfiles/weather-chart-card/weather-chart-card.js
-    - type: module
+      type: module
     - url: /hacsfiles/light-entity-card/light-entity-card.js
       type: module
     - url: /hacsfiles/Bubble-Card/bubble-card.js
@@ -24,13 +24,15 @@ lovelace:
       type: module
     - url: https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap
       type: css
+    - url: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap
+      type: css
     - url: /hacsfiles/lovelace-card-mod/card-mod.js
       type: module
     - url: /hacsfiles/lovelace-slider-entity-row/slider-entity-row.js
       type: module
     - url: /hacsfiles/mass-player-card/mass-player-card.js
       type: module
-            
+
   dashboards:
     dashboard-custom:
       mode: yaml
@@ -56,8 +58,13 @@ http:
 # Includes
 automation: !include automations.yaml
 script: !include scripts.yaml
+input_boolean: !include input_booleans.yaml
 scene: !include scenes.yaml
-light: !include masterlights.yaml 
-switch: !include switches.yaml    
-template: !include templates.yaml 
-group: !include groups.yaml      
+light: !include masterlights.yaml
+switch: !include switches.yaml
+template: !include templates.yaml
+group: !include groups.yaml
+
+# Maintenance
+shell_command:
+  cleanup_core_dumps: "rm -f /config/core.[0-9]*"

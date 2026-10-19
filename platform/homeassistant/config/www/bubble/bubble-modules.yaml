@@ -1,0 +1,11 @@
+# Global Bubble Card tweaks, applied to EVERY Bubble Card on EVERY dashboard.
+# Bubble Card loads this from /local/bubble/bubble-modules.yaml (no allowlist needed).
+default:
+  name: Global
+  description: Slightly smaller Bubble Card text, tuned for small phone screens.
+  code: |
+    /* -2px on Bubble Card defaults (name 14 -> 12, state 12 -> 10).
+       !important so it also beats the built-in stylesheet. Cards that need a
+       larger size set it with a more specific selector (.bubble-button-card .bubble-name). */
+    .bubble-name  { font-size: 12px !important; }
+    .bubble-state { font-size: 10px !important; }

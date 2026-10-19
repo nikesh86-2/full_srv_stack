@@ -1,8 +1,6 @@
 # Pi-hole Dashboard
 title: Pi-Hole
 path: pihole
-theme: "Google Home Dark"
-background: black
 hide_header: true
 hide_sidebar: true
 
@@ -17,11 +15,12 @@ sections:
         show_name: false
         styles:
           card:
-            - width: 36px
-            - height: 36px
+            - width: 44px
+            - height: 44px
             - border-radius: 50%
             - margin: 4px
-            - background: rgba(45,45,50,0.9)
+            - background: color-mix(in srgb, var(--primary-text-color, #fff) 10%, transparent)
+            - color: var(--primary-text-color, #fff)
         tap_action:
           action: navigate
           navigation_path: /dashboard-custom/home
@@ -55,7 +54,7 @@ sections:
                       height: 42px !important;
                       box-shadow: 0 0 8px rgba(66,133,244,0.25),
                                   0 0 4px rgba(0,0,0,0.4);
-                      background: rgba(255,255,255,0.05);
+                      background: color-mix(in srgb, var(--primary-text-color, #fff) 6%, transparent);
                       padding: 4px;
                     }
 
@@ -213,3 +212,16 @@ sections:
         4_icon: mdi:cast-audio-variant
         5_icon: mdi:power-socket-uk
         6_icon: mdi:pi-hole
+        styles: |
+          .bubble-button-1 > .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
+          .bubble-button-2 > .bubble-icon { color: var(--accent-lights, #87CEEB) !important; }
+          .bubble-button-3 > .bubble-icon { color: var(--accent-climate, #FF6B6B) !important; }
+          .bubble-button-4 > .bubble-icon { color: var(--accent-media, #34D399) !important; }
+          .bubble-button-5 > .bubble-icon { color: var(--accent-plugs, #F4C430) !important; }
+          .bubble-button-6 > .bubble-icon { color: var(--accent-pihole, #FF7B7B) !important; }
+          .bubble-button-1 > .bubble-background-color { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 12%, transparent) !important; }
+          .bubble-button-2 > .bubble-background-color { background: color-mix(in srgb, var(--accent-lights, #87CEEB) 12%, transparent) !important; }
+          .bubble-button-3 > .bubble-background-color { background: color-mix(in srgb, var(--accent-climate, #FF6B6B) 12%, transparent) !important; }
+          .bubble-button-4 > .bubble-background-color { background: color-mix(in srgb, var(--accent-media, #34D399) 12%, transparent) !important; }
+          .bubble-button-5 > .bubble-background-color { background: color-mix(in srgb, var(--accent-plugs, #F4C430) 12%, transparent) !important; }
+          .bubble-button-6 > .bubble-background-color { background: color-mix(in srgb, var(--accent-pihole, #FF7B7B) 12%, transparent) !important; }

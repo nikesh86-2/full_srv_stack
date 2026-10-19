@@ -1,6 +1,5 @@
 path: plugs
 title: Smart Plugs
-theme: "Google Home Dark"
 hide_header: true
 hide_sidebar: true
 
@@ -31,7 +30,7 @@ sections:
                     --bubble-button-accent-color: #EA4335;
                   }
                   .is-on {
-                    --bubble-main-background-color: rgba(255,255,255,0.14);
+                    --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
                     --bubble-button-box-shadow: 0 0 25px 6px rgba(234,67,53,0.6);
                   }
               - type: custom:bubble-card
@@ -45,7 +44,7 @@ sections:
                     --bubble-button-accent-color: #FB8C00;
                   }
                   .is-on {
-                    --bubble-main-background-color: rgba(255,255,255,0.14);
+                    --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
                     --bubble-button-box-shadow: 0 0 25px 6px rgba(251,140,0,0.6);
                   }
 
@@ -62,7 +61,7 @@ sections:
                     --bubble-button-accent-color: #107C10;
                   }
                   .is-on {
-                    --bubble-main-background-color: rgba(255,255,255,0.14);
+                    --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
                     --bubble-button-box-shadow: 0 0 25px 6px rgba(16,124,16,0.6);
                   }
 
@@ -79,7 +78,7 @@ sections:
                     --bubble-button-accent-color: #4285F4;
                   }
                   .is-on {
-                    --bubble-main-background-color: rgba(255,255,255,0.14);
+                    --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
                     --bubble-button-box-shadow: 0 0 25px 6px rgba(66,133,244,0.6);
                   }
               - type: custom:bubble-card
@@ -93,7 +92,7 @@ sections:
                     --bubble-button-accent-color: #107C10;
                   }
                   .is-on {
-                    --bubble-main-background-color: rgba(255,255,255,0.14);
+                    --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
                     --bubble-button-box-shadow: 0 0 25px 6px rgba(16,124,16,0.6);
                   }
 
@@ -118,7 +117,7 @@ sections:
                     --bubble-button-accent-color: #FB8C00;
                   }
                   .is-on {
-                    --bubble-main-background-color: rgba(255,255,255,0.14);
+                    --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
                     --bubble-button-box-shadow: 0 0 25px 6px rgba(234,67,53,0.6);
                   }
               - type: custom:bubble-card
@@ -132,7 +131,7 @@ sections:
                     --bubble-button-accent-color: #4285F4;
                   }
                   .is-on {
-                    --bubble-main-background-color: rgba(255,255,255,0.14);
+                    --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
                     --bubble-button-box-shadow: 0 0 25px 6px rgba(66,133,244,0.6);
                   }
 
@@ -144,19 +143,43 @@ sections:
             show_name: false
             styles:
               card:
-                - width: 36px
-                - height: 36px
+                - width: 44px
+                - height: 44px
                 - border-radius: 50%
                 - margin: 4px
-                - background: rgba(45,45,50,0.9)
+                - background: color-mix(in srgb, var(--primary-text-color, #fff) 10%, transparent)
+                - color: var(--primary-text-color, #fff)
             tap_action:
               action: navigate
               navigation_path: /dashboard-custom/home
+
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        hide_main_background: true
+        rows: 1
+        sub_button:
+          main: []
+          bottom:
+            - name: Living Room
+              icon: mdi:sofa
+              tap_action:
+                action: navigate
+                navigation_path: '#livingroom'
+            - name: Bedroom
+              icon: mdi:bed
+              tap_action:
+                action: navigate
+                navigation_path: '#bedroom'
+        styles: |
+          .bubble-sub-button { background: color-mix(in srgb, var(--accent-plugs, #E0C200) 16%, transparent) !important; }
+          .bubble-sub-button-icon { color: var(--accent-plugs, #E0C200) !important; }
           
       - type: custom:bubble-card
         card_type: separator
         name: Smart Plugs - Select icon for more
         icon: mdi:power-socket-uk
+        styles: |
+          .bubble-line { background: var(--accent-plugs, #E0C200) !important; opacity: 0.5 !important; }
 
       - type: custom:bubble-card
         card_type: button
@@ -173,7 +196,7 @@ sections:
             --bubble-button-accent-color: #8B8000;
           }
           .is-on {
-            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
             --bubble-icon-color: #8B8000;
             --bubble-button-box-shadow: 0 0 20px 5px rgba(234,67,53,0.6);
           }
@@ -193,7 +216,7 @@ sections:
             --bubble-button-accent-color: #EA4335;
           }
           .is-on {
-            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
             --bubble-icon-color: #EA4335;
             --bubble-button-box-shadow: 0 0 20px 5px rgba(234,67,53,0.6);
           }
@@ -213,7 +236,7 @@ sections:
             --bubble-button-accent-color: #4285F4;
           }
           .is-on {
-            --bubble-main-background-color: rgba(255,255,255,0.14);
+            --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
             --bubble-icon-color: #4285F4;
             --bubble-button-box-shadow: 0 0 20px 5px rgba(234,67,53,0.6);
           }
@@ -221,7 +244,35 @@ sections:
       - type: custom:bubble-card
         card_type: horizontal-buttons-stack
         highlight_current_view: true
-        1_link: '#livingroom'
-        2_link: '#bedroom'
-        1_icon: mdi:sofa
-        2_icon: mdi:bed
+        1_name: Home
+        2_name: Lights
+        3_name: Climate
+        4_name: Media
+        5_name: Plugs
+        6_name: Pi-Hole
+        1_link: /dashboard-custom/home
+        2_link: /dashboard-custom/lights
+        3_link: /dashboard-custom/radiators
+        4_link: /dashboard-custom/media
+        5_link: /dashboard-custom/plugs
+        6_link: /dashboard-custom/pihole
+        1_icon: mdi:home
+        2_icon: mdi:lightbulb
+        3_icon: mdi:radiator
+        4_icon: mdi:cast-audio-variant
+        5_icon: mdi:power-socket-uk
+        6_icon: mdi:pi-hole
+        styles: |
+          .bubble-button-1 > .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
+          .bubble-button-2 > .bubble-icon { color: var(--accent-lights, #87CEEB) !important; }
+          .bubble-button-3 > .bubble-icon { color: var(--accent-climate, #FF6B6B) !important; }
+          .bubble-button-4 > .bubble-icon { color: var(--accent-media, #34D399) !important; }
+          .bubble-button-5 > .bubble-icon { color: var(--accent-plugs, #F4C430) !important; }
+          .bubble-button-6 > .bubble-icon { color: var(--accent-pihole, #FF7B7B) !important; }
+          .bubble-button-1 > .bubble-background-color { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 12%, transparent) !important; }
+          .bubble-button-2 > .bubble-background-color { background: color-mix(in srgb, var(--accent-lights, #87CEEB) 12%, transparent) !important; }
+          .bubble-button-3 > .bubble-background-color { background: color-mix(in srgb, var(--accent-climate, #FF6B6B) 12%, transparent) !important; }
+          .bubble-button-4 > .bubble-background-color { background: color-mix(in srgb, var(--accent-media, #34D399) 12%, transparent) !important; }
+          .bubble-button-5 > .bubble-background-color { background: color-mix(in srgb, var(--accent-plugs, #F4C430) 12%, transparent) !important; }
+          .bubble-button-6 > .bubble-background-color { background: color-mix(in srgb, var(--accent-pihole, #FF7B7B) 12%, transparent) !important; }
+

@@ -1,6 +1,4 @@
 title: Home
-background: black
-theme: Google Home Dark
 
 views:
  - !include views/home.yaml

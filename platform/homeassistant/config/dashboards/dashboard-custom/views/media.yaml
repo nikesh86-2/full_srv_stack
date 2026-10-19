@@ -1,6 +1,5 @@
 path: media
 title: Media
-theme: "Google Home Dark"
 hide_header: true
 hide_sidebar: true
 
@@ -17,11 +16,12 @@ sections:
             show_name: false
             styles:
               card:
-                - width: 36px
-                - height: 36px
+                - width: 44px
+                - height: 44px
                 - border-radius: 50%
                 - margin: 4px
-                - background: rgba(45,45,50,0.9)
+                - background: color-mix(in srgb, var(--primary-text-color, #fff) 10%, transparent)
+                - color: var(--primary-text-color, #fff)
             tap_action:
               action: navigate
               navigation_path: /dashboard-custom/home
@@ -32,6 +32,8 @@ sections:
         card_type: separator
         name: Music Assistant Center
         icon: mdi:music-box-multiple
+        styles: |
+          .bubble-line { background: var(--accent-media, #34D399) !important; opacity: 0.5 !important; }
 
       - type: custom:bubble-card
         card_type: button
@@ -46,13 +48,17 @@ sections:
           :host {
             --bubble-button-main-background-color: #B71C1C;
           }
-          * { font-size: 1.1rem !important; font-weight: 700 !important; }
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 1rem !important; }
+          .bubble-button-card * { font-weight: 700 !important; }
 
       # ===== Individual Speaker Controls =====
       - type: custom:bubble-card
         card_type: separator
         name: Speaker Volume & Info
         icon: mdi:speaker-multiple
+        styles: |
+          .bubble-line { background: var(--accent-media, #34D399) !important; opacity: 0.5 !important; }
 
       - type: vertical-stack
         cards:
@@ -69,16 +75,17 @@ sections:
               --bubble-media-player-main-background-color: #4285F4;
               --bubble-media-player-border-radius: 20px;
               --bubble-media-player-buttons-border-radius: 16px;
-              --bubble-media-player-slider-background-color: rgba(255,255,255,0.22);
+              --bubble-media-player-slider-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 18%, transparent);
               --bubble-media-player-icon-border-radius: 16px;
               --bubble-media-player-icon-background-color: rgba(0,0,0,0.28);
-              --bubble-media-player-box-shadow: 0 16px 34px rgba(0,0,0,0.62);
+              --bubble-media-player-box-shadow: 0 16px 34px color-mix(in srgb, #000 38%, transparent);
             }
             ha-card {
-              background: rgba(16,16,20,0.94) !important;
+              background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+              border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important;
               border: 1px solid rgba(66,133,244,0.32) !important;
               box-shadow:
-                0 18px 38px rgba(0,0,0,0.70),
+                0 18px 38px color-mix(in srgb, #000 45%, transparent),
                 0 2px 0 rgba(255,255,255,0.03) inset,
                 0 0 18px rgba(66,133,244,0.18) !important;
             }
@@ -96,16 +103,17 @@ sections:
               --bubble-media-player-main-background-color: #EA4335;
               --bubble-media-player-border-radius: 20px;
               --bubble-media-player-buttons-border-radius: 16px;
-              --bubble-media-player-slider-background-color: rgba(255,255,255,0.22);
+              --bubble-media-player-slider-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 18%, transparent);
               --bubble-media-player-icon-border-radius: 16px;
               --bubble-media-player-icon-background-color: rgba(0,0,0,0.28);
-              --bubble-media-player-box-shadow: 0 16px 34px rgba(0,0,0,0.62);
+              --bubble-media-player-box-shadow: 0 16px 34px color-mix(in srgb, #000 38%, transparent);
             }
             ha-card {
-              background: rgba(16,16,20,0.94) !important;
+              background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+              border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important;
               border: 1px solid rgba(234,67,53,0.30) !important;
               box-shadow:
-                0 18px 38px rgba(0,0,0,0.70),
+                0 18px 38px color-mix(in srgb, #000 45%, transparent),
                 0 2px 0 rgba(255,255,255,0.03) inset,
                 0 0 18px rgba(234,67,53,0.16) !important;
             }
@@ -123,16 +131,17 @@ sections:
               --bubble-media-player-main-background-color: #FB8C00;
               --bubble-media-player-border-radius: 20px;
               --bubble-media-player-buttons-border-radius: 16px;
-              --bubble-media-player-slider-background-color: rgba(255,255,255,0.22);
+              --bubble-media-player-slider-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 18%, transparent);
               --bubble-media-player-icon-border-radius: 16px;
               --bubble-media-player-icon-background-color: rgba(0,0,0,0.28);
-              --bubble-media-player-box-shadow: 0 16px 34px rgba(0,0,0,0.62);
+              --bubble-media-player-box-shadow: 0 16px 34px color-mix(in srgb, #000 38%, transparent);
             }
             ha-card {
-              background: rgba(16,16,20,0.94) !important;
+              background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+              border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important;
               border: 1px solid rgba(251,140,0,0.30) !important;
               box-shadow:
-                0 18px 38px rgba(0,0,0,0.70),
+                0 18px 38px color-mix(in srgb, #000 45%, transparent),
                 0 2px 0 rgba(255,255,255,0.03) inset,
                 0 0 18px rgba(251,140,0,0.16) !important;
             }
@@ -150,16 +159,17 @@ sections:
               --bubble-media-player-main-background-color: #34A853;
               --bubble-media-player-border-radius: 20px;
               --bubble-media-player-buttons-border-radius: 16px;
-              --bubble-media-player-slider-background-color: rgba(255,255,255,0.22);
+              --bubble-media-player-slider-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 18%, transparent);
               --bubble-media-player-icon-border-radius: 16px;
               --bubble-media-player-icon-background-color: rgba(0,0,0,0.28);
-              --bubble-media-player-box-shadow: 0 16px 34px rgba(0,0,0,0.62);
+              --bubble-media-player-box-shadow: 0 16px 34px color-mix(in srgb, #000 38%, transparent);
             }
             ha-card {
-              background: rgba(16,16,20,0.94) !important;
+              background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+              border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important;
               border: 1px solid rgba(52,168,83,0.30) !important;
               box-shadow:
-                0 18px 38px rgba(0,0,0,0.70),
+                0 18px 38px color-mix(in srgb, #000 45%, transparent),
                 0 2px 0 rgba(255,255,255,0.03) inset,
                 0 0 18px rgba(52,168,83,0.16) !important;
             }
@@ -185,3 +195,16 @@ sections:
         4_icon: mdi:cast-audio-variant
         5_icon: mdi:power-socket-uk
         6_icon: mdi:pi-hole
+        styles: |
+          .bubble-button-1 > .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
+          .bubble-button-2 > .bubble-icon { color: var(--accent-lights, #87CEEB) !important; }
+          .bubble-button-3 > .bubble-icon { color: var(--accent-climate, #FF6B6B) !important; }
+          .bubble-button-4 > .bubble-icon { color: var(--accent-media, #34D399) !important; }
+          .bubble-button-5 > .bubble-icon { color: var(--accent-plugs, #F4C430) !important; }
+          .bubble-button-6 > .bubble-icon { color: var(--accent-pihole, #FF7B7B) !important; }
+          .bubble-button-1 > .bubble-background-color { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 12%, transparent) !important; }
+          .bubble-button-2 > .bubble-background-color { background: color-mix(in srgb, var(--accent-lights, #87CEEB) 12%, transparent) !important; }
+          .bubble-button-3 > .bubble-background-color { background: color-mix(in srgb, var(--accent-climate, #FF6B6B) 12%, transparent) !important; }
+          .bubble-button-4 > .bubble-background-color { background: color-mix(in srgb, var(--accent-media, #34D399) 12%, transparent) !important; }
+          .bubble-button-5 > .bubble-background-color { background: color-mix(in srgb, var(--accent-plugs, #F4C430) 12%, transparent) !important; }
+          .bubble-button-6 > .bubble-background-color { background: color-mix(in srgb, var(--accent-pihole, #FF7B7B) 12%, transparent) !important; }

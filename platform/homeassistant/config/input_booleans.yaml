@@ -1,0 +1,5 @@
+# Helpers defined in YAML. These coexist with the UI-managed helpers
+# (night_mode, heating_boost_active).
+light_theme:
+  name: Light Theme
+  icon: mdi:theme-light-dark

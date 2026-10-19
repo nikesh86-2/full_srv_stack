@@ -51,7 +51,126 @@ toggle_heating:
           data:
             temperature: '{{ off_temp }}'
           action: climate.set_temperature
-
-# Boost button for heating:
-#fires boiler using nest and sets all radiators to 20
-#second press resets to 12 for an 'off' state
+good_morning:
+  alias: Good Morning
+  icon: mdi:weather-sunset-up
+  mode: single
+  sequence:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.night_mode
+  - action: light.turn_on
+    target:
+      entity_id:
+      - light.kitchen_light_group
+      - light.living_room_lights
+    data:
+      brightness_pct: 60
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.living_room
+    data:
+      temperature: 21
+good_night:
+  alias: Good Night
+  icon: mdi:weather-night
+  mode: single
+  sequence:
+  - action: light.turn_off
+    target:
+      entity_id: light.all_lights
+  - action: media_player.turn_off
+    target:
+      entity_id:
+      - media_player.living_room_display_2
+      - media_player.kitchen_speaker_2
+      - media_player.bedroom_speaker_2
+      - media_player.nalas_room_speaker_2
+  - action: input_boolean.turn_on
+    target:
+      entity_id: input_boolean.night_mode
+leaving_home:
+  alias: Leaving Home
+  icon: mdi:home-export-outline
+  mode: single
+  sequence:
+  - action: light.turn_off
+    target:
+      entity_id: light.all_lights
+  - action: media_player.turn_off
+    target:
+      entity_id:
+      - media_player.living_room_display_2
+      - media_player.kitchen_speaker_2
+      - media_player.bedroom_speaker_2
+      - media_player.nalas_room_speaker_2
+  - action: input_boolean.turn_off
+    target:
+      entity_id:
+      - input_boolean.night_mode
+      - input_boolean.heating_boost_active
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.living_room
+    data:
+      temperature: 16
+movie_time:
+  alias: Movie Time
+  icon: mdi:movie-open
+  mode: single
+  sequence:
+  - action: light.turn_off
+    target:
+      entity_id: light.all_lights
+  - action: light.turn_on
+    data:
+      brightness_pct: 10
+    target:
+      entity_id:
+      - light.living_room_strip_1
+      - light.living_room_strip_2
+  - action: switch.turn_on
+    target:
+      entity_id: switch.p304m_soundbar
+  - action: media_player.turn_on
+    target:
+      entity_id: media_player.living_room_display_2
+all_lights_off:
+  alias: All Lights Off
+  icon: mdi:lightbulb-off
+  mode: single
+  sequence:
+  - action: light.turn_off
+    target:
+      entity_id: light.all_lights
+all_plugs_off:
+  alias: All Plugs Off
+  icon: mdi:power-plug-off
+  mode: single
+  sequence:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.all_plugs
+toggle_theme:
+  alias: Toggle Light/Dark Theme
+  icon: mdi:theme-light-dark
+  mode: single
+  sequence:
+  - if:
+    - condition: state
+      entity_id: input_boolean.light_theme
+      state: 'off'
+    then:
+    - action: frontend.set_theme
+      data:
+        name: Google Home Soft
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.light_theme
+    else:
+    - action: frontend.set_theme
+      data:
+        name: Google Home Dark
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.light_theme

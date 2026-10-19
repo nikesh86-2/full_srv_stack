@@ -120,16 +120,26 @@
       - climate.bedroom_stat
       - climate.living_room_thermostat
       - climate.living_room
-      - switch.radiator
+      - switch.p304m_radiator
   - action: input_boolean.turn_on
     target:
       entity_id: input_boolean.heating_boost_active
+  - action: climate.set_preset_mode
+    target:
+      entity_id: climate.living_room
+    data:
+      preset_mode: 'none'
+    continue_on_error: true
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.living_room
+    data:
+      hvac_mode: heat
   - action: climate.set_temperature
     target:
       entity_id: climate.living_room
     data:
       temperature: 21
-      hvac_mode: heat
   - action: notify.mobile_app_pixel_8
     data:
       title: "\U0001F525 Heating Master Boost"
@@ -154,7 +164,7 @@
       while:
       - condition: template
         value_template: "{% set entities = [\n  'climate.rosa_thermostat', 'climate.nala_thermostat',\n
-          \ 'climate.smart_radiator_valve', 'climate.bedroom_stat',\n  'climate.living_room_thermostat'\n]
+          \ 'climate.kitchen_thermostat', 'climate.bedroom_stat',\n  'climate.living_room_thermostat'\n]
           %}  {% set cold_rooms = entities | map('state_attr', 'current_temperature')
           | map('float', 20) | select('lt', 12.5) | list %}  {{ repeat.index <= 3
           and cold_rooms | length > 0 }}"
@@ -189,12 +199,9 @@
         data:
           temperature: '{{ 20 if state_attr(''climate.living_room_thermostat'', ''current_temperature'')
             | float(20) < 12.5 else 12 }}'
-      - action: '{{ ''switch.turn_on'' if state_attr(''climate.living_room_thermostat'',
-          ''current_temperature'') | float(20) < 12.5 else ''switch.turn_off'' }}
-
-          '
+      - action: switch.turn_on
         target:
-          entity_id: switch.radiator
+          entity_id: switch.p304m_radiator
       - delay: 00:20:00
   - action: scene.turn_on
     target:
@@ -204,8 +211,8 @@
       entity_id: input_boolean.heating_boost_active
   - action: switch.turn_off
     target:
-      entity_id: switch.radiator
-  mode: restart
+      entity_id: switch.p304m_radiator
+  mode: single
 - id: '1767710307428'
   alias: 'Heating: Cancel Boost via Phone'
   description: Stops the main boost loop and restores the Boiler Gatekeeper
@@ -227,7 +234,7 @@
     continue_on_error: true
   - action: switch.turn_off
     target:
-      entity_id: switch.radiator
+      entity_id: switch.p304m_radiator
   - action: notify.mobile_app_pixel_8
     data:
       title: ✅ Boost Successfully Cancelled
@@ -356,3 +363,25 @@
     action: light.turn_on
   mode: parallel
   max: 10
+- id: 'apply_theme_on_start'
+  alias: 'System: Apply saved theme on start'
+  description: Restores the light/dark theme selected via the dashboard toggle.
+  triggers:
+  - trigger: homeassistant
+    event: start
+  actions:
+  - action: frontend.set_theme
+    data:
+      name: "{{ 'Google Home Soft' if is_state('input_boolean.light_theme', 'on') else 'Google Home Dark' }}"
+  mode: single
+- id: 'cleanup_core_dumps'
+  alias: 'System: Clean up core dumps'
+  description: Removes stray core.* crash dumps from the config directory.
+  triggers:
+  - trigger: time
+    at: '04:00:00'
+  - trigger: homeassistant
+    event: start
+  actions:
+  - action: shell_command.cleanup_core_dumps
+  mode: single

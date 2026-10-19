@@ -1,12 +1,12 @@
 path: home
 title: Home
-theme: "Google Home Dark"
 hide_header: true
 hide_sidebar: true
 type: sections
 max_columns: 1
 sections:
   - type: grid
+    title: Rooms & Devices
     cards:
     #-----------------------------------------
       - type: custom:bubble-card
@@ -176,13 +176,18 @@ sections:
         icon: mdi:lightbulb
         name: Lights
         show_state: true
+        state_content: "{{ expand('light.all_lights') | selectattr('state','eq','on') | list | count }} on"
         tap_action:
           action: navigate
           navigation_path: /dashboard-custom/lights
         styles: |
-          * { font-size: 18px !important; }
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
           .bubble-icon { --mdc-icon-size: 30px !important; }
-          .is-on { --bubble-main-background-color: rgba(255,255,255,0.14); --bubble-button-box-shadow: 0 0 20px 4px rgba(135,206,235,0.55); --bubble-icon-color: #87CEEB; }
+          .bubble-icon { color: var(--accent-lights, #87CEEB) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--accent-lights, #87CEEB) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-lights, #87CEEB) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--accent-lights, #87CEEB) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          .is-on { --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent); --bubble-button-box-shadow: 0 0 20px 4px rgba(135,206,235,0.55); --bubble-icon-color: var(--accent-lights, #87CEEB); }
 
       - type: custom:bubble-card
         card_type: button
@@ -197,9 +202,13 @@ sections:
           action: navigate
           navigation_path: /dashboard-custom/media
         styles: |
-          * { font-size: 18px !important; }
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
           .bubble-icon { --mdc-icon-size: 30px !important; }
-          .is-on { --bubble-main-background-color: rgba(255,255,255,0.14); --bubble-button-box-shadow: 0 0 20px 4px rgba(0,255,0,0.45); --bubble-icon-color: #00FF00; }
+          .bubble-icon { color: var(--accent-media, #00FF00) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--accent-media, #00FF00) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-media, #00FF00) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--accent-media, #00FF00) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          .is-on { --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent); --bubble-button-box-shadow: 0 0 20px 4px rgba(0,255,0,0.45); --bubble-icon-color: var(--accent-media, #00FF00); }
 
       - type: custom:bubble-card
         card_type: button
@@ -210,13 +219,18 @@ sections:
         icon: mdi:radiator
         name: Climate
         show_state: true
+        state_content: "{{ expand('group.all_climate') | selectattr('state','eq','heat') | list | count }} heating"
         tap_action:
           action: navigate
           navigation_path: /dashboard-custom/radiators
         styles: |
-          * { font-size: 18px !important; }
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
           .bubble-icon { --mdc-icon-size: 30px !important; }
-          .is-on { --bubble-main-background-color: rgba(255,255,255,0.14); --bubble-button-box-shadow: 0 0 20px 4px rgba(139,0,0,0.6); --bubble-icon-color: #FF5252; }
+          .bubble-icon { color: var(--accent-climate, #FF5252) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--accent-climate, #FF5252) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-climate, #FF5252) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--accent-climate, #FF5252) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          .is-on { --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent); --bubble-button-box-shadow: 0 0 20px 4px rgba(139,0,0,0.6); --bubble-icon-color: var(--accent-climate, #FF5252); }
 
 
       - type: custom:bubble-card
@@ -228,13 +242,18 @@ sections:
         icon: mdi:power-socket-uk
         name: "Smart Plugs"
         show_state: true
+        state_content: "{{ expand('switch.all_plugs') | selectattr('state','eq','on') | list | count }} on"
         tap_action:
           action: navigate
           navigation_path: /dashboard-custom/plugs
         styles: |
-          * { font-size: 18px !important; }
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
           .bubble-icon { --mdc-icon-size: 30px !important; }
-          .is-on { --bubble-main-background-color: rgba(255,255,255,0.14); --bubble-button-box-shadow: 0 0 20px 4px rgba(139,128,0,0.5); --bubble-icon-color: #E0C200; }
+          .bubble-icon { color: var(--accent-plugs, #E0C200) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--accent-plugs, #E0C200) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-plugs, #E0C200) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--accent-plugs, #E0C200) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          .is-on { --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent); --bubble-button-box-shadow: 0 0 20px 4px rgba(139,128,0,0.5); --bubble-icon-color: var(--accent-plugs, #E0C200); }
 
       - type: custom:bubble-card
         card_type: button
@@ -249,9 +268,13 @@ sections:
           action: navigate
           navigation_path: /dashboard-custom/pihole
         styles: |
-          * { font-size: 18px !important; }
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
           .bubble-icon { --mdc-icon-size: 30px !important; }
-          .is-on { --bubble-main-background-color: rgba(255,255,255,0.14); --bubble-button-box-shadow: 0 0 20px 4px rgba(255,100,100,0.5); --bubble-icon-color: #FF6464; }
+          .bubble-icon { color: var(--accent-pihole, #FF6464) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--accent-pihole, #FF6464) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-pihole, #FF6464) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--accent-pihole, #FF6464) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          .is-on { --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent); --bubble-button-box-shadow: 0 0 20px 4px rgba(255,100,100,0.5); --bubble-icon-color: var(--accent-pihole, #FF6464); }
 
       - type: custom:bubble-card
         card_type: button
@@ -266,11 +289,261 @@ sections:
           tap_action:
             action: assist
         styles: |
-          * { font-size: 18px !important; }
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
           .bubble-icon { --mdc-icon-size: 30px !important; }
-          :host {
-            --bubble-button-accent-color: #4285F4;
-          }
+          .bubble-icon { color: var(--accent-assist, #4285F4) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--accent-assist, #4285F4) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-assist, #4285F4) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--accent-assist, #4285F4) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          :host { --bubble-button-accent-color: var(--accent-assist, #4285F4); }
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: Theme
+        icon: mdi:theme-light-dark
+        grid_options:
+          columns: 6
+        tap_action:
+          action: perform-action
+          perform_action: script.turn_on
+          target:
+            entity_id: script.toggle_theme
+        button_action:
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.toggle_theme
+        styles: |
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
+          .bubble-icon { --mdc-icon-size: 30px !important; }
+          .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-home, #8AB4F8) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--accent-home, #8AB4F8) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          :host { --bubble-button-accent-color: var(--accent-home, #8AB4F8); }
+
+      - type: horizontal-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: person.rachel
+            icon: mdi:human-female-girl
+            name: Rachel
+            show_state: true
+            state_content: "{{ 'Home' if is_state('person.rachel', 'home') else 'Away' }}"
+            tap_action:
+              action: navigate
+              navigation_path: '#Rach'
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#Rach'
+            styles: |
+              .bubble-button-card .bubble-name,
+              .bubble-button-card .bubble-state { font-size: 16px !important; }
+              .bubble-icon { --mdc-icon-size: 30px !important; }
+              .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
+              .bubble-icon-container { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 20%, transparent) !important; }
+              ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-home, #8AB4F8) 6%, var(--card-background-color, #fff)) !important; border: 1px solid ${state === 'home' ? 'var(--presence-home, #34A853)' : 'var(--presence-away, rgba(255,255,255,0.25))'} !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+              :host { --bubble-button-accent-color: var(--accent-home, #8AB4F8); }
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: person.nikesh
+            icon: mdi:human-male-boy
+            name: Nikesh
+            show_state: true
+            state_content: "{{ 'Home' if is_state('person.nikesh', 'home') else 'Away' }}"
+            tap_action:
+              action: navigate
+              navigation_path: '#Nike'
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#Nike'
+            styles: |
+              .bubble-button-card .bubble-name,
+              .bubble-button-card .bubble-state { font-size: 16px !important; }
+              .bubble-icon { --mdc-icon-size: 30px !important; }
+              .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
+              .bubble-icon-container { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 20%, transparent) !important; }
+              ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-home, #8AB4F8) 6%, var(--card-background-color, #fff)) !important; border: 1px solid ${state === 'home' ? 'var(--presence-home, #34A853)' : 'var(--presence-away, rgba(255,255,255,0.25))'} !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+              :host { --bubble-button-accent-color: var(--accent-home, #8AB4F8); }
+
+  - type: grid
+    title: Quick Actions
+    cards:
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: "Good morning"
+        icon: mdi:weather-sunset-up
+        grid_options:
+          columns: 6
+        tap_action:
+          action: perform-action
+          perform_action: script.turn_on
+          target:
+            entity_id: script.good_morning
+        button_action:
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.good_morning
+        styles: |
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
+          .bubble-icon { --mdc-icon-size: 30px !important; }
+          .bubble-icon { color: var(--scene-morning, #FFB300) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--scene-morning, #FFB300) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--scene-morning, #FFB300) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--scene-morning, #FFB300) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          :host { --bubble-button-accent-color: var(--scene-morning, #FFB300); }
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: "Good night"
+        icon: mdi:weather-night
+        grid_options:
+          columns: 6
+        tap_action:
+          action: perform-action
+          perform_action: script.turn_on
+          target:
+            entity_id: script.good_night
+        button_action:
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.good_night
+        styles: |
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
+          .bubble-icon { --mdc-icon-size: 30px !important; }
+          .bubble-icon { color: var(--scene-night, #5C6BC0) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--scene-night, #5C6BC0) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--scene-night, #5C6BC0) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--scene-night, #5C6BC0) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          :host { --bubble-button-accent-color: var(--scene-night, #5C6BC0); }
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: "Leaving home"
+        icon: mdi:home-export-outline
+        grid_options:
+          columns: 6
+        tap_action:
+          action: perform-action
+          perform_action: script.turn_on
+          target:
+            entity_id: script.leaving_home
+        button_action:
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.leaving_home
+        styles: |
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
+          .bubble-icon { --mdc-icon-size: 30px !important; }
+          .bubble-icon { color: var(--scene-leave, #EA4335) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--scene-leave, #EA4335) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--scene-leave, #EA4335) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--scene-leave, #EA4335) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          :host { --bubble-button-accent-color: var(--scene-leave, #EA4335); }
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: "Movie time"
+        icon: mdi:movie-open
+        grid_options:
+          columns: 6
+        tap_action:
+          action: perform-action
+          perform_action: script.turn_on
+          target:
+            entity_id: script.movie_time
+        button_action:
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.movie_time
+        styles: |
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
+          .bubble-icon { --mdc-icon-size: 30px !important; }
+          .bubble-icon { color: var(--scene-movie, #AB47BC) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--scene-movie, #AB47BC) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--scene-movie, #AB47BC) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--scene-movie, #AB47BC) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          :host { --bubble-button-accent-color: var(--scene-movie, #AB47BC); }
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: "Lights off"
+        icon: mdi:lightbulb-off
+        grid_options:
+          columns: 6
+        tap_action:
+          action: perform-action
+          perform_action: script.turn_on
+          target:
+            entity_id: script.all_lights_off
+          confirmation:
+            text: Turn all lights off?
+        button_action:
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.all_lights_off
+            confirmation:
+              text: Turn all lights off?
+        styles: |
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
+          .bubble-icon { --mdc-icon-size: 30px !important; }
+          .bubble-icon { color: var(--scene-lights-off, #9AA0A6) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--scene-lights-off, #9AA0A6) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--scene-lights-off, #9AA0A6) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--scene-lights-off, #9AA0A6) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          :host { --bubble-button-accent-color: var(--scene-lights-off, #9AA0A6); }
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: "Plugs off"
+        icon: mdi:power-plug-off
+        grid_options:
+          columns: 6
+        tap_action:
+          action: perform-action
+          perform_action: script.turn_on
+          target:
+            entity_id: script.all_plugs_off
+          confirmation:
+            text: Turn all smart plugs off?
+        button_action:
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.all_plugs_off
+            confirmation:
+              text: Turn all smart plugs off?
+        styles: |
+          .bubble-button-card .bubble-name,
+          .bubble-button-card .bubble-state { font-size: 16px !important; }
+          .bubble-icon { --mdc-icon-size: 30px !important; }
+          .bubble-icon { color: var(--scene-plugs-off, #F4C430) !important; }
+          .bubble-icon-container { background: color-mix(in srgb, var(--scene-plugs-off, #F4C430) 20%, transparent) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--scene-plugs-off, #F4C430) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--scene-plugs-off, #F4C430) 25%, transparent) !important;  border-radius: var(--bubble-card-type-border-radius, var(--bubble-border-radius, calc(var(--row-height, 56px) / 2))) !important; }
+          :host { --bubble-button-accent-color: var(--scene-plugs-off, #F4C430); }
+
+  - type: grid
+    title: Environment
+    cards:
 
       - type: custom:clock-weather-card
         entity: weather.weather
@@ -280,25 +553,25 @@ sections:
         card_mod:
           style: |
             clock-weather-card-today-right-wrap-center {
-             font-size: 40px !important;
+             font-size: 38px !important;
              }
             clock-weather-card-today-right-wrap-bottom {
-             font-size: 15px !important;
+             font-size: 13px !important;
              margin-top: 2px !important;
              margin-left: 5px !important;
              }
             clock-weather-card-today-right-wrap-top {
-             font-size: 15px !important;
+             font-size: 13px !important;
              justify-content: start;
-             margin-left: -15px !important;
+             margin-left: 0 !important;
              margin-top: -5px !important;
              }
             clock-weather-card-today-left img {
              }
             clock-weather-card-forecast-row {
-             width: 445px !important;
-             font-size: 20px !important;
-             margin-left: -10px !important;
+             width: 100% !important;
+             font-size: 18px !important;
+             margin-left: 0 !important;
              }
             forecast-temperature-bar {
              margin-left: 20px !important;
@@ -310,7 +583,7 @@ sections:
              width: 30px !important;
              }
             forecast-text {
-             font-size: 15px !important;
+             font-size: 13px !important;
              margin-left: 20px !important;
              }
             ha-card {
@@ -320,7 +593,7 @@ sections:
              }
             forecast-text:nth-child(5){
               margin-left: 55px;
-              color: white;
+              color: var(--primary-text-color, #ffffff);
               z-index: 0;
              }
     #-----------------------------------------
@@ -328,9 +601,35 @@ sections:
 
       - type: custom:bubble-card
         card_type: horizontal-buttons-stack
-        1_name: Rachel
-        2_name: Nikesh
-        1_link: '#Rach'
-        2_link: '#Nike'
-        1_icon: mdi:human-female-girl
-        2_icon: mdi:human-male-boy
+        highlight_current_view: true
+        1_name: Home
+        2_name: Lights
+        3_name: Climate
+        4_name: Media
+        5_name: Plugs
+        6_name: Pi-Hole
+        1_link: /dashboard-custom/home
+        2_link: /dashboard-custom/lights
+        3_link: /dashboard-custom/radiators
+        4_link: /dashboard-custom/media
+        5_link: /dashboard-custom/plugs
+        6_link: /dashboard-custom/pihole
+        1_icon: mdi:home
+        2_icon: mdi:lightbulb
+        3_icon: mdi:radiator
+        4_icon: mdi:cast-audio-variant
+        5_icon: mdi:power-socket-uk
+        6_icon: mdi:pi-hole
+        styles: |
+          .bubble-button-1 > .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
+          .bubble-button-2 > .bubble-icon { color: var(--accent-lights, #87CEEB) !important; }
+          .bubble-button-3 > .bubble-icon { color: var(--accent-climate, #FF6B6B) !important; }
+          .bubble-button-4 > .bubble-icon { color: var(--accent-media, #34D399) !important; }
+          .bubble-button-5 > .bubble-icon { color: var(--accent-plugs, #F4C430) !important; }
+          .bubble-button-6 > .bubble-icon { color: var(--accent-pihole, #FF7B7B) !important; }
+          .bubble-button-1 > .bubble-background-color { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 12%, transparent) !important; }
+          .bubble-button-2 > .bubble-background-color { background: color-mix(in srgb, var(--accent-lights, #87CEEB) 12%, transparent) !important; }
+          .bubble-button-3 > .bubble-background-color { background: color-mix(in srgb, var(--accent-climate, #FF6B6B) 12%, transparent) !important; }
+          .bubble-button-4 > .bubble-background-color { background: color-mix(in srgb, var(--accent-media, #34D399) 12%, transparent) !important; }
+          .bubble-button-5 > .bubble-background-color { background: color-mix(in srgb, var(--accent-plugs, #F4C430) 12%, transparent) !important; }
+          .bubble-button-6 > .bubble-background-color { background: color-mix(in srgb, var(--accent-pihole, #FF7B7B) 12%, transparent) !important; }

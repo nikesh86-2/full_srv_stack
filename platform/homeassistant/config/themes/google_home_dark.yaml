@@ -2,6 +2,7 @@ Google Home Dark:
   primary-color: '#ffffff'
   accent-color: '#4285f4'
   background-color: '#000000'
+  lovelace-background: 'radial-gradient(circle at 50% 0%, #1a1d24 0%, #050506 55%, #000000 100%)'
   card-background-color: 'rgba(35,35,40,0.9)'
   primary-text-color: '#ffffff'
   secondary-text-color: '#aaaaaa'
@@ -9,13 +10,42 @@ Google Home Dark:
   divider-color: 'rgba(255,255,255,0.12)'
   ha-card-border-radius: '24px'
   ha-card-box-shadow: '0 4px 12px rgba(0,0,0,0.6)'
-  ha-font-family-body: "'JetBrains Mono', monospace"
+  ha-font-family-body: "'Inter', sans-serif"
 
   # Bubble Card globals (v3 reads these with fallbacks). Centralises the
   # background/radius/shadow that used to be repeated on every bubble card.
   bubble-border-radius: '24px'
   bubble-main-background-color: 'rgba(35,35,40,0.85)'
   bubble-box-shadow: '0 4px 8px rgba(0,0,0,0.4)'
+
+  # --- Design tokens ---------------------------------------------------
+  # Referenced from the dashboards as var(--token). Custom properties inherit
+  # through shadow DOM, so Bubble Cards can use them directly.
+  # Adaptive surfaces/text use standard HA variables (--card-background-color,
+  # --primary-text-color) plus color-mix instead, so they follow whichever
+  # theme is active. Keep these accent values in sync with "Google Home Soft".
+
+  # Page accents
+  accent-home: '#8AB4F8'
+  accent-lights: '#87CEEB'
+  accent-media: '#34D399'
+  accent-climate: '#FF6B6B'
+  accent-plugs: '#F4C430'
+  accent-pihole: '#FF7B7B'
+  accent-assist: '#4285F4'
+
+  # Scene / quick-action accents
+  scene-morning: '#FFB300'
+  scene-night: '#5C6BC0'
+  scene-leave: '#EA4335'
+  scene-movie: '#AB47BC'
+  scene-lights-off: '#9AA0A6'
+  scene-plugs-off: '#F4C430'
+
+  # Presence
+  presence-home: '#34A853'
+  presence-away: 'rgba(255,255,255,0.25)'
+
   modes:
     dark:
       primary-background-color: '#000000'
