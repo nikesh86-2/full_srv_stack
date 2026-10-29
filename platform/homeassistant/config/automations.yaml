@@ -222,7 +222,10 @@
     event_data:
       action: CANCEL_HEATING_BOOST
   actions:
-  - action: automation.stop
+  - action: automation.turn_off
+    target:
+      entity_id: automation.heating_master_list_zonal_boost
+  - action: automation.turn_on
     target:
       entity_id: automation.heating_master_list_zonal_boost
   - action: input_boolean.turn_off
