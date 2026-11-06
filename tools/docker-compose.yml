@@ -44,12 +44,12 @@ services:
   # Self-hosted uptime monitoring
   # --------------------------------------------------
   uptime-kuma:
-    image: louislam/uptime-kuma:latest
+    image: louislam/uptime-kuma:2.5.8
     container_name: uptime-kuma
     ports:
       - "${UPTIME_KUMA_PORT}:3001"
     volumes:
-      - ./uptime-kuma:/app/data
+      - /home/homeassistant/MusicDL/docker/uptime-kuma:/app/data
       - /var/run/docker.sock:/var/run/docker.sock:ro
     logging:
       driver: json-file
@@ -112,8 +112,9 @@ services:
       - TZ=${TZ}
       - GLANCES_OPT=${GLANCES_OPT}
     volumes:
-      # Read container stats
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /etc/os-release:/etc/os-release:ro
+      - ./secrets/glances.pwd:/root/.config/glances/nikesh.pwd:ro
 
       # Host OS information
       - /etc/os-release:/etc/os-release:ro

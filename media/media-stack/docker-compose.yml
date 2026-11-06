@@ -344,26 +344,25 @@ services:
     image: ghcr.io/thephaseless/byparr:latest
     container_name: byparr
     network_mode: "service:vpn"
-    shm_size: "1gb"
-
+    depends_on:
+      vpn:
+        condition: service_healthy
+    shm_size: "512m"
     environment:
       - LOG_LEVEL=${LOG_LEVEL}
       - TZ=${TZ}
-
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
-    restart: unless-stopped
+    restart: on-failure:3
+    memswap_limit: 1g
     deploy:
       resources:
         limits:
           cpus: "1.0"
           memory: 1G
-        reservations:
-          cpus: "0.25"
-          memory: 128M
 
   audiobookshelf:
     image: ghcr.io/advplyr/audiobookshelf:latest

@@ -10,7 +10,7 @@ services:
       - NET_ADMIN # Required for network management
       - NET_RAW   # Required for certain discovery protocols
     volumes:
-      - ./config:/config
+      - /home/homeassistant/MusicDL/docker/homeassistant-config:/config
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
     environment:

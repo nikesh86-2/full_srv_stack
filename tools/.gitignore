@@ -1,0 +1,7 @@
+
+.env
+secrets/
+
+# Uptime Kuma runtime data (database, WAL, logs)
+uptime-kuma/
+kuma.db*
