@@ -7,3 +7,4 @@ views:
  - !include views/radiators.yaml
  - !include views/media.yaml
  - !include views/plugs.yaml
+ - !include views/server.yaml

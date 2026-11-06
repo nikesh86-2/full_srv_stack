@@ -1,0 +1,544 @@
+# Server Dashboard
+# Glances host stats, media automation, qBittorrent, Jellyfin & Uptime Kuma
+path: server
+title: Server
+hide_header: true
+hide_sidebar: true
+
+type: sections
+max_columns: 1
+sections:
+  - type: grid
+    cards:
+
+      # --- Back Button ---
+      - type: horizontal-stack
+        cards:
+          - type: custom:button-card
+            icon: mdi:arrow-left
+            show_name: false
+            styles:
+              card:
+                - width: 44px
+                - height: 44px
+                - border-radius: 50%
+                - margin: 4px
+                - background: color-mix(in srgb, var(--primary-text-color, #fff) 10%, transparent)
+                - color: var(--primary-text-color, #fff)
+            tap_action:
+              action: navigate
+              navigation_path: /dashboard-custom/home
+
+      # ─── Header ─────────────────────────────────────────────
+      - type: custom:mushroom-template-card
+        primary: Server Dashboard
+        secondary: Media stack · monitoring · uptime
+        icon: mdi:server-network
+        icon_color: '#A78BFA'
+        layout: horizontal
+        tap_action:
+          action: none
+        card_mod:
+          style: |
+            ha-card {
+              background: transparent !important;
+              box-shadow: none !important;
+              border: none !important;
+              padding: 0 4px !important;
+            }
+            ha-card .primary { font-size: 22px !important; font-weight: 700 !important; }
+            ha-card .secondary { opacity: 0.7 !important; }
+
+      # ─── System Health (Glances) ────────────────────────────
+      - type: custom:bubble-card
+        card_type: separator
+        name: System Health
+        icon: mdi:server
+        styles: |
+          .bubble-line { background: var(--accent-server, #A78BFA) !important; opacity: 0.5 !important; }
+
+      - type: custom:mini-graph-card
+        name: CPU & Memory (24h)
+        icon: mdi:memory
+        hours_to_show: 24
+        points_per_hour: 2
+        line_width: 3
+        animate: true
+        lower_bound: 0
+        upper_bound: 100
+        show:
+          fill: fade
+          icon: true
+          name: true
+          legend: true
+          state: true
+        entities:
+          - entity: sensor.localhost_cpu_usage
+            name: CPU
+            color: '#8AB4F8'
+          - entity: sensor.localhost_memory_usage
+            name: RAM
+            color: '#34D399'
+        card_mod:
+          style: |
+            ha-card {
+              margin-top: 2px !important;
+              margin-bottom: 2px !important;
+              padding: 0 !important;
+              background: transparent !important;
+            }
+
+      - type: horizontal-stack
+        cards:
+          - type: custom:mushroom-template-card
+            primary: CPU Temp
+            secondary: "{{ (states('sensor.localhost_cpu_thermal_0_temperature') ~ ' °C') if states('sensor.localhost_cpu_thermal_0_temperature') not in ['unknown', 'unavailable', 'none'] else '—' }}"
+            icon: mdi:thermometer
+            icon_color: "{{ '#9E9E9E' if states('sensor.localhost_cpu_thermal_0_temperature') in ['unknown', 'unavailable', 'none'] else '#EA4335' if states('sensor.localhost_cpu_thermal_0_temperature') | float(0) > 70 else '#FBBC05' if states('sensor.localhost_cpu_thermal_0_temperature') | float(0) > 55 else '#34A853' }}"
+            layout: vertical
+            tap_action:
+              action: none
+
+          - type: custom:mushroom-template-card
+            primary: Host Uptime
+            secondary: "{{ relative_time(states('sensor.localhost_uptime') | as_datetime) if states('sensor.localhost_uptime') not in ['unknown', 'unavailable', 'none'] else '—' }}"
+            icon: mdi:clock-outline
+            icon_color: '#8AB4F8'
+            layout: vertical
+            tap_action:
+              action: none
+
+          - type: custom:mushroom-template-card
+            primary: Containers
+            secondary: "{{ states('sensor.localhost_containers_active') }} running"
+            icon: mdi:docker
+            icon_color: '#2496ED'
+            layout: vertical
+            tap_action:
+              action: none
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: Open Glances
+        icon: mdi:chart-line
+        tap_action:
+          action: url
+          url_path: http://192.168.0.48:61208
+        button_action:
+          tap_action:
+            action: url
+            url_path: http://192.168.0.48:61208
+        styles: |
+          :host { --bubble-button-accent-color: #A78BFA; }
+          .bubble-icon { color: var(--accent-server, #A78BFA) !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, var(--accent-server, #A78BFA) 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, var(--accent-server, #A78BFA) 25%, transparent) !important; }
+
+      # ─── Media Automation ───────────────────────────────────
+      - type: custom:bubble-card
+        card_type: separator
+        name: Media Automation
+        icon: mdi:filmstrip-box-multiple
+        styles: |
+          .bubble-line { background: var(--accent-server, #A78BFA) !important; opacity: 0.5 !important; }
+
+      - type: custom:mushroom-template-card
+        primary: Sonarr
+        secondary: >-
+          {%- set shows = states('sensor.sonarr_shows') -%}
+          {%- set wanted = states('sensor.sonarr_wanted') -%}
+          {%- set queue = states('sensor.sonarr_queue') -%}
+          {%- set free = states('sensor.sonarr_disk_space') -%}
+          {%- set upcoming = states('sensor.sonarr_upcoming') -%}
+          {{ shows if shows not in ['unknown', 'unavailable', 'none'] else '—' }} shows ·
+          {{ wanted if wanted not in ['unknown', 'unavailable', 'none'] else '—' }} wanted ·
+          {{ queue if queue not in ['unknown', 'unavailable', 'none'] else '—' }} queued ·
+          {{ free if free not in ['unknown', 'unavailable', 'none'] else '—' }} GB free ·
+          {{ upcoming if upcoming not in ['unknown', 'unavailable', 'none'] else '—' }} upcoming (24h)
+        icon: mdi:television-classic
+        icon_color: '#35C5F4'
+        layout: horizontal
+        multiline_secondary: true
+        tap_action:
+          action: url
+          url_path: http://192.168.0.48:8989
+        card_mod:
+          style: |
+            ha-card { border-left: 3px solid #35C5F4 !important; }
+
+      - type: custom:mushroom-template-card
+        primary: Radarr
+        secondary: >-
+          {%- set films = states('sensor.radarr_films') -%}
+          {%- set queue = states('sensor.radarr_queue') -%}
+          {%- set free = states('sensor.radarr_disk_space_movies') -%}
+          {%- set health = states('binary_sensor.radarr_health') -%}
+          {{ films if films not in ['unknown', 'unavailable', 'none'] else '—' }} films ·
+          {{ queue if queue not in ['unknown', 'unavailable', 'none'] else '—' }} queued ·
+          {{ free if free not in ['unknown', 'unavailable', 'none'] else '—' }} GB free ·
+          {{ 'Healthy' if health == 'off' else ('Health issue' if health == 'on' else '—') }}
+        icon: mdi:movie-open
+        icon_color: '#FFC230'
+        layout: horizontal
+        multiline_secondary: true
+        badge_icon: "{{ 'mdi:check-circle' if is_state('binary_sensor.radarr_health', 'off') else 'mdi:alert-circle' }}"
+        badge_color: "{{ '#34A853' if is_state('binary_sensor.radarr_health', 'off') else '#EA4335' }}"
+        tap_action:
+          action: url
+          url_path: http://192.168.0.48:7878
+        card_mod:
+          style: |
+            ha-card { border-left: 3px solid #FFC230 !important; }
+
+      - type: custom:mushroom-template-card
+        primary: Lidarr
+        secondary: >-
+          {%- set albums = states('sensor.lidarr_albums') -%}
+          {%- set wanted = states('sensor.lidarr_wanted') -%}
+          {%- set queue = states('sensor.lidarr_queue') -%}
+          {%- set free = states('sensor.lidarr_disk_space') -%}
+          {{ albums if albums not in ['unknown', 'unavailable', 'none'] else '—' }} albums ·
+          {{ wanted if wanted not in ['unknown', 'unavailable', 'none'] else '—' }} wanted ·
+          {{ queue if queue not in ['unknown', 'unavailable', 'none'] else '—' }} queued ·
+          {{ free if free not in ['unknown', 'unavailable', 'none'] else '—' }} GB free
+        icon: mdi:music-box-multiple
+        icon_color: '#4CAF50'
+        layout: horizontal
+        multiline_secondary: true
+        tap_action:
+          action: url
+          url_path: http://192.168.0.48:8686
+        card_mod:
+          style: |
+            ha-card { border-left: 3px solid #4CAF50 !important; }
+
+      # ─── Downloads (qBittorrent) ────────────────────────────
+      - type: custom:bubble-card
+        card_type: separator
+        name: Downloads
+        icon: mdi:download-network
+        styles: |
+          .bubble-line { background: var(--accent-server, #A78BFA) !important; opacity: 0.5 !important; }
+
+      - type: custom:mini-graph-card
+        name: qBittorrent Transfer (24h)
+        icon: mdi:swap-vertical-bold
+        hours_to_show: 24
+        points_per_hour: 2
+        line_width: 3
+        animate: true
+        lower_bound: 0
+        show:
+          fill: fade
+          icon: true
+          name: true
+          legend: true
+          state: true
+        entities:
+          - entity: sensor.qbittorrent_download_speed
+            name: Download
+            color: '#34D399'
+          - entity: sensor.qbittorrent_upload_speed
+            name: Upload
+            color: '#8AB4F8'
+        card_mod:
+          style: |
+            ha-card {
+              margin-top: 2px !important;
+              margin-bottom: 2px !important;
+              padding: 0 !important;
+              background: transparent !important;
+            }
+
+      - type: horizontal-stack
+        cards:
+          - type: custom:mushroom-template-card
+            primary: Connection
+            secondary: "{{ states('sensor.qbittorrent_connection_status') | capitalize }} · {{ states('sensor.qbittorrent_status') | capitalize }}"
+            icon: mdi:download-network
+            icon_color: "{{ '#34A853' if is_state('sensor.qbittorrent_connection_status', 'connected') else '#EA4335' }}"
+            badge_icon: "{{ 'mdi:check-circle' if is_state('sensor.qbittorrent_connection_status', 'connected') else 'mdi:alert-circle' }}"
+            badge_color: "{{ '#34A853' if is_state('sensor.qbittorrent_connection_status', 'connected') else '#EA4335' }}"
+            layout: vertical
+            tap_action:
+              action: url
+              url_path: http://192.168.0.48:8081
+
+          - type: custom:mushroom-template-card
+            primary: Torrents
+            secondary: "{{ states('sensor.qbittorrent_active_torrents') }} active / {{ states('sensor.qbittorrent_all_torrents') }} total"
+            icon: mdi:format-list-bulleted
+            icon_color: '#4C8BF5'
+            layout: vertical
+            tap_action:
+              action: url
+              url_path: http://192.168.0.48:8081
+
+          - type: custom:mushroom-template-card
+            primary: Errors
+            secondary: "{{ states('sensor.qbittorrent_errored_torrents') }} errored · {{ states('sensor.qbittorrent_paused_torrents') }} paused"
+            icon: mdi:alert-circle-outline
+            icon_color: "{{ '#EA4335' if states('sensor.qbittorrent_errored_torrents') | int(0) > 0 else '#34A853' }}"
+            layout: vertical
+            tap_action:
+              action: url
+              url_path: http://192.168.0.48:8081
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: switch.qbittorrent_alternative_speed
+        name: Alternative Speed
+        icon: mdi:speedometer-slow
+        show_state: true
+        styles: |
+          :host { --bubble-button-accent-color: #4C8BF5; }
+          .is-on {
+            --bubble-main-background-color: color-mix(in srgb, var(--primary-text-color, #fff) 14%, transparent);
+            --bubble-button-box-shadow: 0 0 25px 6px rgba(76,139,245,0.6);
+          }
+
+      # ─── Media Server (Jellyfin) ────────────────────────────
+      - type: custom:bubble-card
+        card_type: separator
+        name: Media Server
+        icon: mdi:play-box-multiple
+        styles: |
+          .bubble-line { background: var(--accent-server, #A78BFA) !important; opacity: 0.5 !important; }
+
+      - type: custom:mushroom-template-card
+        primary: Jellyfin
+        secondary: "{{ states('sensor.a42541bd15d9_active_clients') }} active clients · {{ states('sensor.jellyfin_status') | upper }}"
+        icon: mdi:jellyfin
+        icon_color: '#AA5CC3'
+        layout: horizontal
+        badge_icon: "{{ 'mdi:check-circle' if is_state('sensor.jellyfin_status', 'up') else 'mdi:alert-circle' }}"
+        badge_color: "{{ '#34A853' if is_state('sensor.jellyfin_status', 'up') else '#EA4335' }}"
+        tap_action:
+          action: url
+          url_path: https://jellyfinnp.duckdns.org
+        card_mod:
+          style: |
+            ha-card { border-left: 3px solid #AA5CC3 !important; }
+
+      # ─── Uptime Monitoring (Uptime Kuma) ────────────────────
+      # Pop-up opened by the summary tile below. Add one tile per Kuma monitor;
+      # the summary counts every monitor automatically.
+      - type: custom:bubble-card
+        card_type: pop-up
+        hash: '#uptime-kuma'
+        name: Uptime Kuma
+        icon: mdi:heart-pulse
+        cards:
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: sensor.home_assistant_status
+                name: Home Assistant
+                icon: mdi:home-assistant
+                show_state: true
+                state_content: "{{ 'Online' if is_state('sensor.home_assistant_status', 'up') else ('Offline' if is_state('sensor.home_assistant_status', 'down') else 'Unknown') }}"
+                show_name: true
+                card_layout: large_grid
+                sub_button:
+                  - entity: sensor.home_assistant_uptime_1_day
+                    icon: mdi:calendar-today
+                    show_name: false
+                    show_background: false
+                    state_content: "{{ '—' if states('sensor.home_assistant_uptime_1_day') in ['unknown', 'unavailable'] else states('sensor.home_assistant_uptime_1_day') ~ '%' }}"
+                  - entity: sensor.home_assistant_uptime_30_days
+                    icon: mdi:calendar-month
+                    show_name: false
+                    show_background: false
+                    state_content: "{{ '—' if states('sensor.home_assistant_uptime_30_days') in ['unknown', 'unavailable'] else states('sensor.home_assistant_uptime_30_days') ~ '%' }}"
+                  - entity: sensor.home_assistant_uptime_365_days
+                    icon: mdi:calendar-end
+                    show_name: false
+                    show_background: false
+                    state_content: "{{ '—' if states('sensor.home_assistant_uptime_365_days') in ['unknown', 'unavailable'] else states('sensor.home_assistant_uptime_365_days') ~ '%' }}"
+                styles: |
+                  :host { --bubble-button-accent-color: #8AB4F8; }
+                  .bubble-icon { color: #8AB4F8 !important; }
+                  ha-card { --bubble-main-background-color: color-mix(in srgb, #8AB4F8 8%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, #8AB4F8 30%, transparent) !important; }
+
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: sensor.jellyfin_status
+                name: Jellyfin
+                icon: mdi:jellyfin
+                show_state: true
+                state_content: "{{ 'Online' if is_state('sensor.jellyfin_status', 'up') else ('Offline' if is_state('sensor.jellyfin_status', 'down') else 'Unknown') }}"
+                show_name: true
+                card_layout: large_grid
+                sub_button:
+                  - entity: sensor.jellyfin_uptime_1_day
+                    icon: mdi:calendar-today
+                    show_name: false
+                    show_background: false
+                    state_content: "{{ '—' if states('sensor.jellyfin_uptime_1_day') in ['unknown', 'unavailable'] else states('sensor.jellyfin_uptime_1_day') ~ '%' }}"
+                  - entity: sensor.jellyfin_uptime_30_days
+                    icon: mdi:calendar-month
+                    show_name: false
+                    show_background: false
+                    state_content: "{{ '—' if states('sensor.jellyfin_uptime_30_days') in ['unknown', 'unavailable'] else states('sensor.jellyfin_uptime_30_days') ~ '%' }}"
+                  - entity: sensor.jellyfin_uptime_365_days
+                    icon: mdi:calendar-end
+                    show_name: false
+                    show_background: false
+                    state_content: "{{ '—' if states('sensor.jellyfin_uptime_365_days') in ['unknown', 'unavailable'] else states('sensor.jellyfin_uptime_365_days') ~ '%' }}"
+                styles: |
+                  :host { --bubble-button-accent-color: #AA5CC3; }
+                  .bubble-icon { color: #AA5CC3 !important; }
+                  ha-card { --bubble-main-background-color: color-mix(in srgb, #AA5CC3 8%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, #AA5CC3 30%, transparent) !important; }
+
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Manage in Uptime Kuma
+            icon: mdi:open-in-new
+            tap_action:
+              action: url
+              url_path: http://192.168.0.48:3001
+            styles: |
+              :host { --bubble-button-accent-color: #5CDD8B; }
+              .bubble-icon { color: #5CDD8B !important; }
+              ha-card { --bubble-main-background-color: color-mix(in srgb, #5CDD8B 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, #5CDD8B 25%, transparent) !important; }
+
+      - type: custom:bubble-card
+        card_type: separator
+        name: Uptime Monitoring
+        icon: mdi:heart-pulse
+        styles: |
+          .bubble-line { background: var(--accent-server, #A78BFA) !important; opacity: 0.5 !important; }
+
+      # Two hero tiles on the page; detailed values live in the pop-up.
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: sensor.home_assistant_status
+            name: Home Assistant
+            icon: mdi:home-assistant
+            show_state: true
+            state_content: "{{ 'Online' if is_state('sensor.home_assistant_status', 'up') else ('Offline' if is_state('sensor.home_assistant_status', 'down') else 'Unknown') }}"
+            show_name: true
+            card_layout: large
+            hash: '#uptime-kuma'
+            sub_button:
+              - entity: sensor.home_assistant_uptime_30_days
+                icon: mdi:calendar-month
+                show_name: false
+                show_background: false
+                state_content: "{{ '—' if states('sensor.home_assistant_uptime_30_days') in ['unknown', 'unavailable'] else states('sensor.home_assistant_uptime_30_days') ~ '%' }}"
+              - entity: sensor.home_assistant_uptime_1_day
+                icon: mdi:calendar-today
+                show_name: false
+                show_background: false
+                state_content: "{{ '—' if states('sensor.home_assistant_uptime_1_day') in ['unknown', 'unavailable'] else states('sensor.home_assistant_uptime_1_day') ~ '%' }}"
+            styles: |
+              :host { --bubble-button-accent-color: #8AB4F8; }
+              .bubble-icon { color: #8AB4F8 !important; }
+              ha-card { --bubble-main-background-color: color-mix(in srgb, #8AB4F8 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, #8AB4F8 25%, transparent) !important; }
+
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: sensor.jellyfin_status
+            name: Jellyfin
+            icon: mdi:jellyfin
+            show_state: true
+            state_content: "{{ 'Online' if is_state('sensor.jellyfin_status', 'up') else ('Offline' if is_state('sensor.jellyfin_status', 'down') else 'Unknown') }}"
+            show_name: true
+            card_layout: large
+            hash: '#uptime-kuma'
+            sub_button:
+              - entity: sensor.jellyfin_uptime_30_days
+                icon: mdi:calendar-month
+                show_name: false
+                show_background: false
+                state_content: "{{ '—' if states('sensor.jellyfin_uptime_30_days') in ['unknown', 'unavailable'] else states('sensor.jellyfin_uptime_30_days') ~ '%' }}"
+              - entity: sensor.jellyfin_uptime_1_day
+                icon: mdi:calendar-today
+                show_name: false
+                show_background: false
+                state_content: "{{ '—' if states('sensor.jellyfin_uptime_1_day') in ['unknown', 'unavailable'] else states('sensor.jellyfin_uptime_1_day') ~ '%' }}"
+            styles: |
+              :host { --bubble-button-accent-color: #AA5CC3; }
+              .bubble-icon { color: #AA5CC3 !important; }
+              ha-card { --bubble-main-background-color: color-mix(in srgb, #AA5CC3 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, #AA5CC3 25%, transparent) !important; }
+
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        hash: '#uptime-kuma'
+        icon: mdi:heart-pulse
+        name: >-
+          {%- set monitors = states.sensor | selectattr('entity_id', 'search', '_uptime_30_days(_[0-9]+)?$') | list -%}
+          {%- set ns = namespace(total=0, up=0, down=[], unknown=[]) -%}
+          {%- for m in monitors -%}
+            {%- set st = states(m.entity_id | replace('_uptime_30_days', '_status')) -%}
+            {%- set name = m.name | replace(' Uptime (30 days)', '') -%}
+            {%- if st == 'up' -%}{%- set ns.total = ns.total + 1 -%}{%- set ns.up = ns.up + 1 -%}
+            {%- elif st in ['down', 'pending', 'maintenance'] -%}{%- set ns.total = ns.total + 1 -%}{%- set ns.down = ns.down + [name] -%}
+            {%- elif st not in ['unknown', 'unavailable', 'none', ''] -%}{%- set ns.total = ns.total + 1 -%}{%- set ns.unknown = ns.unknown + [name] -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if monitors | length == 0 -%}Uptime Kuma · no monitors
+          {%- elif ns.total == 0 -%}Uptime Kuma · data unavailable
+          {%- elif ns.down -%}Uptime Kuma · {{ ns.up }}/{{ ns.total }} up · down: {{ ns.down[:2] | join(', ') }}{% if ns.down | length > 2 %} +{{ ns.down | length - 2 }}{% endif %}
+          {%- elif ns.unknown -%}Uptime Kuma · {{ ns.up }}/{{ ns.total }} up · unknown: {{ ns.unknown[:2] | join(', ') }}{% if ns.unknown | length > 2 %} +{{ ns.unknown | length - 2 }}{% endif %}
+          {%- else -%}Uptime Kuma · all {{ ns.total }} up
+          {%- endif -%}
+        styles: |
+          :host { --bubble-button-accent-color: #5CDD8B; }
+          .bubble-icon { color: #5CDD8B !important; }
+          ha-card { --bubble-main-background-color: color-mix(in srgb, #5CDD8B 6%, var(--card-background-color, #fff)) !important; border: 1px solid color-mix(in srgb, #5CDD8B 25%, transparent) !important; }
+
+      # ─── Bottom Navigation ──────────────────────────────────
+      - type: custom:bubble-card
+        card_type: horizontal-buttons-stack
+        highlight_current_view: true
+        1_name: Home
+        2_name: Lights
+        3_name: Climate
+        4_name: Media
+        5_name: Plugs
+        6_name: Pi-Hole
+        7_name: Server
+        1_link: /dashboard-custom/home
+        2_link: /dashboard-custom/lights
+        3_link: /dashboard-custom/radiators
+        4_link: /dashboard-custom/media
+        5_link: /dashboard-custom/plugs
+        6_link: /dashboard-custom/pihole
+        7_link: /dashboard-custom/server
+        1_icon: mdi:home
+        2_icon: mdi:lightbulb
+        3_icon: mdi:radiator
+        4_icon: mdi:cast-audio-variant
+        5_icon: mdi:power-socket-uk
+        6_icon: mdi:pi-hole
+        7_icon: mdi:server-network
+        styles: |
+          .bubble-button-1 > .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
+          .bubble-button-2 > .bubble-icon { color: var(--accent-lights, #87CEEB) !important; }
+          .bubble-button-3 > .bubble-icon { color: var(--accent-climate, #FF6B6B) !important; }
+          .bubble-button-4 > .bubble-icon { color: var(--accent-media, #34D399) !important; }
+          .bubble-button-5 > .bubble-icon { color: var(--accent-plugs, #F4C430) !important; }
+          .bubble-button-6 > .bubble-icon { color: var(--accent-pihole, #FF7B7B) !important; }
+          .bubble-button-7 > .bubble-icon { color: var(--accent-server, #A78BFA) !important; }
+          .bubble-button-1 > .bubble-background-color { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 12%, transparent) !important; }
+          .bubble-button-2 > .bubble-background-color { background: color-mix(in srgb, var(--accent-lights, #87CEEB) 12%, transparent) !important; }
+          .bubble-button-3 > .bubble-background-color { background: color-mix(in srgb, var(--accent-climate, #FF6B6B) 12%, transparent) !important; }
+          .bubble-button-4 > .bubble-background-color { background: color-mix(in srgb, var(--accent-media, #34D399) 12%, transparent) !important; }
+          .bubble-button-5 > .bubble-background-color { background: color-mix(in srgb, var(--accent-plugs, #F4C430) 12%, transparent) !important; }
+          .bubble-button-6 > .bubble-background-color { background: color-mix(in srgb, var(--accent-pihole, #FF7B7B) 12%, transparent) !important; }
+          .bubble-button-7 > .bubble-background-color { background: color-mix(in srgb, var(--accent-server, #A78BFA) 12%, transparent) !important; }

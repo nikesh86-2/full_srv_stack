@@ -288,7 +288,7 @@ sections:
           - type: custom:bubble-card
             card_type: button
             button_type: state
-            entity: sensor.living_room_temperature
+            entity: sensor.temperature_humidity_sensor_temperature_3
             name: Living Room
             icon: mdi:sofa
             show_state: true
@@ -300,7 +300,7 @@ sections:
                 action: navigate
                 navigation_path: '#livingroom'
             sub_button:
-              - entity: sensor.living_room_humidity
+              - entity: sensor.temperature_humidity_sensor_humidity_3
                 icon: mdi:water-percent
                 show_name: false
                 show_background: false
@@ -318,10 +318,10 @@ sections:
                   navigation_path: '#livingroom'
             styles: |
               .bubble-icon-container {
-                background: ${ parseFloat(state) <= 12.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+                background: ${ parseFloat(state) <= 13.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
               }
               .bubble-icon {
-                color: ${ parseFloat(state) <= 12.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
+                color: ${ parseFloat(state) <= 13.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
               }
 
           - type: custom:bubble-card
@@ -357,10 +357,10 @@ sections:
                   navigation_path: '#bedroom'
             styles: |
               .bubble-icon-container {
-                background: ${ parseFloat(state) <= 12.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+                background: ${ parseFloat(state) <= 13.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
               }
               .bubble-icon {
-                color: ${ parseFloat(state) <= 12.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
+                color: ${ parseFloat(state) <= 13.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
               }
 
           - type: custom:bubble-card
@@ -396,10 +396,10 @@ sections:
                   navigation_path: '#rosa'
             styles: |
               .bubble-icon-container {
-                background: ${ parseFloat(state) <= 12.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+                background: ${ parseFloat(state) <= 13.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
               }
               .bubble-icon {
-                color: ${ parseFloat(state) <= 12.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
+                color: ${ parseFloat(state) <= 13.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
               }
 
           - type: custom:bubble-card
@@ -427,19 +427,19 @@ sections:
                   navigation_path: '#kitchen'
             styles: |
               .bubble-icon-container {
-                background: ${ hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature <= 12.5 ? 'rgba(66,133,244,0.28)' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature < 18 ? 'rgba(244,196,48,0.24)' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+                background: ${ hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature <= 13.5 ? 'rgba(66,133,244,0.28)' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature < 18 ? 'rgba(244,196,48,0.24)' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
               }
               .bubble-icon {
-                color: ${ hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature <= 12.5 ? '#4285F4' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature < 18 ? '#E0A800' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature > 23 ? '#EA4335' : '#34A853' } !important;
+                color: ${ hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature <= 13.5 ? '#4285F4' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature < 18 ? '#E0A800' : hass.states['climate.kitchen_thermostat']?.attributes?.current_temperature > 23 ? '#EA4335' : '#34A853' } !important;
               }
 
           - type: custom:bubble-card
             card_type: button
             button_type: state
-            entity: climate.nala_thermostat
+            entity: sensor.temperature_humidity_sensor_temperature_4
             name: Nala's Room
             icon: mdi:gamepad
-            state_content: current_temperature
+            show_state: true
             tap_action:
               action: navigate
               navigation_path: '#nala'
@@ -448,6 +448,14 @@ sections:
                 action: navigate
                 navigation_path: '#nala'
             sub_button:
+              - entity: sensor.temperature_humidity_sensor_humidity_4
+                icon: mdi:water-percent
+                show_name: false
+                show_background: false
+                state_content: state
+                tap_action:
+                  action: navigate
+                  navigation_path: '#nala'
               - entity: climate.nala_thermostat
                 icon: mdi:thermometer
                 show_name: false
@@ -458,10 +466,10 @@ sections:
                   navigation_path: '#nala'
             styles: |
               .bubble-icon-container {
-                background: ${ hass.states['climate.nala_thermostat']?.attributes?.current_temperature <= 12.5 ? 'rgba(66,133,244,0.28)' : hass.states['climate.nala_thermostat']?.attributes?.current_temperature < 18 ? 'rgba(244,196,48,0.24)' : hass.states['climate.nala_thermostat']?.attributes?.current_temperature > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
+                background: ${ parseFloat(state) <= 13.5 ? 'rgba(66,133,244,0.28)' : parseFloat(state) < 18 ? 'rgba(244,196,48,0.24)' : parseFloat(state) > 23 ? 'rgba(234,67,53,0.26)' : 'rgba(52,168,83,0.26)' } !important;
               }
               .bubble-icon {
-                color: ${ hass.states['climate.nala_thermostat']?.attributes?.current_temperature <= 12.5 ? '#4285F4' : hass.states['climate.nala_thermostat']?.attributes?.current_temperature < 18 ? '#E0A800' : hass.states['climate.nala_thermostat']?.attributes?.current_temperature > 23 ? '#EA4335' : '#34A853' } !important;
+                color: ${ parseFloat(state) <= 13.5 ? '#4285F4' : parseFloat(state) < 18 ? '#E0A800' : parseFloat(state) > 23 ? '#EA4335' : '#34A853' } !important;
               }
 
           # Dehumidifier Button
@@ -556,18 +564,21 @@ sections:
         4_name: Media
         5_name: Plugs
         6_name: Pi-Hole
+        7_name: Server
         1_link: /dashboard-custom/home
         2_link: /dashboard-custom/lights
         3_link: /dashboard-custom/radiators
         4_link: /dashboard-custom/media
         5_link: /dashboard-custom/plugs
         6_link: /dashboard-custom/pihole
+        7_link: /dashboard-custom/server
         1_icon: mdi:home
         2_icon: mdi:lightbulb
         3_icon: mdi:radiator
         4_icon: mdi:cast-audio-variant
         5_icon: mdi:power-socket-uk
         6_icon: mdi:pi-hole
+        7_icon: mdi:server-network
         styles: |
           .bubble-button-1 > .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
           .bubble-button-2 > .bubble-icon { color: var(--accent-lights, #87CEEB) !important; }
@@ -575,10 +586,12 @@ sections:
           .bubble-button-4 > .bubble-icon { color: var(--accent-media, #34D399) !important; }
           .bubble-button-5 > .bubble-icon { color: var(--accent-plugs, #F4C430) !important; }
           .bubble-button-6 > .bubble-icon { color: var(--accent-pihole, #FF7B7B) !important; }
+          .bubble-button-7 > .bubble-icon { color: var(--accent-server, #A78BFA) !important; }
           .bubble-button-1 > .bubble-background-color { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 12%, transparent) !important; }
           .bubble-button-2 > .bubble-background-color { background: color-mix(in srgb, var(--accent-lights, #87CEEB) 12%, transparent) !important; }
           .bubble-button-3 > .bubble-background-color { background: color-mix(in srgb, var(--accent-climate, #FF6B6B) 12%, transparent) !important; }
           .bubble-button-4 > .bubble-background-color { background: color-mix(in srgb, var(--accent-media, #34D399) 12%, transparent) !important; }
           .bubble-button-5 > .bubble-background-color { background: color-mix(in srgb, var(--accent-plugs, #F4C430) 12%, transparent) !important; }
           .bubble-button-6 > .bubble-background-color { background: color-mix(in srgb, var(--accent-pihole, #FF7B7B) 12%, transparent) !important; }
+          .bubble-button-7 > .bubble-background-color { background: color-mix(in srgb, var(--accent-server, #A78BFA) 12%, transparent) !important; }
 

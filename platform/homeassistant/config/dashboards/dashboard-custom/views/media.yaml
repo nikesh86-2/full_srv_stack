@@ -183,18 +183,21 @@ sections:
         4_name: Media
         5_name: Plugs
         6_name: Pi-Hole
+        7_name: Server
         1_link: /dashboard-custom/home
         2_link: /dashboard-custom/lights
         3_link: /dashboard-custom/radiators
         4_link: /dashboard-custom/media
         5_link: /dashboard-custom/plugs
         6_link: /dashboard-custom/pihole
+        7_link: /dashboard-custom/server
         1_icon: mdi:home
         2_icon: mdi:lightbulb
         3_icon: mdi:radiator
         4_icon: mdi:cast-audio-variant
         5_icon: mdi:power-socket-uk
         6_icon: mdi:pi-hole
+        7_icon: mdi:server-network
         styles: |
           .bubble-button-1 > .bubble-icon { color: var(--accent-home, #8AB4F8) !important; }
           .bubble-button-2 > .bubble-icon { color: var(--accent-lights, #87CEEB) !important; }
@@ -202,9 +205,11 @@ sections:
           .bubble-button-4 > .bubble-icon { color: var(--accent-media, #34D399) !important; }
           .bubble-button-5 > .bubble-icon { color: var(--accent-plugs, #F4C430) !important; }
           .bubble-button-6 > .bubble-icon { color: var(--accent-pihole, #FF7B7B) !important; }
+          .bubble-button-7 > .bubble-icon { color: var(--accent-server, #A78BFA) !important; }
           .bubble-button-1 > .bubble-background-color { background: color-mix(in srgb, var(--accent-home, #8AB4F8) 12%, transparent) !important; }
           .bubble-button-2 > .bubble-background-color { background: color-mix(in srgb, var(--accent-lights, #87CEEB) 12%, transparent) !important; }
           .bubble-button-3 > .bubble-background-color { background: color-mix(in srgb, var(--accent-climate, #FF6B6B) 12%, transparent) !important; }
           .bubble-button-4 > .bubble-background-color { background: color-mix(in srgb, var(--accent-media, #34D399) 12%, transparent) !important; }
           .bubble-button-5 > .bubble-background-color { background: color-mix(in srgb, var(--accent-plugs, #F4C430) 12%, transparent) !important; }
           .bubble-button-6 > .bubble-background-color { background: color-mix(in srgb, var(--accent-pihole, #FF7B7B) 12%, transparent) !important; }
+          .bubble-button-7 > .bubble-background-color { background: color-mix(in srgb, var(--accent-server, #A78BFA) 12%, transparent) !important; }

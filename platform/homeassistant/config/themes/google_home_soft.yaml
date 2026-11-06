@@ -35,6 +35,7 @@ Google Home Soft:
   accent-climate: '#EA4335'
   accent-plugs: '#D9A400'
   accent-pihole: '#EA4335'
+  accent-server: '#7C4DFF'
   accent-assist: '#4285F4'
 
   # Scene / quick-action accents

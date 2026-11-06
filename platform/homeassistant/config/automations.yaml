@@ -94,7 +94,7 @@
     - climate.living_room_thermostat
     - climate.rosa_thermostat
     attribute: current_temperature
-    below: 14
+    below: 13.5
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -110,6 +110,11 @@
     entity_id: input_boolean.heating_boost_active
     state: 'off'
   actions:
+  - variables:
+      # Guarantee the Nest stays boosted for at least one zonal cycle, even
+      # when no TRV is cold enough to run the repeat loop.
+      boost_started: "{{ now().timestamp() }}"
+      min_boost_seconds: 1200
   - action: scene.create
     data:
       scene_id: before_heating_boost
@@ -135,11 +140,21 @@
       entity_id: climate.living_room
     data:
       hvac_mode: heat
+    continue_on_error: true
   - action: climate.set_temperature
     target:
       entity_id: climate.living_room
     data:
       temperature: 21
+    continue_on_error: true
+  # Fire the radiator with the boost itself. It used to live inside the
+  # cold-room repeat loop below, so any boost where no TRV was under 13.5C
+  # (the normal case for the 05:45/08:00 kickstarts) skipped the loop and
+  # never switched the radiator on at all.
+  - action: switch.turn_on
+    target:
+      entity_id: switch.p304m_radiator
+    continue_on_error: true
   - action: notify.mobile_app_pixel_8
     data:
       title: "\U0001F525 Heating Master Boost"
@@ -150,6 +165,7 @@
         - action: CANCEL_HEATING_BOOST
           title: Stop Heating Now
           destructive: true
+    continue_on_error: true
   - action: notify.mobile_app_iphone
     data:
       title: "\U0001F525 Heating Master Boost"
@@ -160,13 +176,14 @@
         - action: CANCEL_HEATING_BOOST
           title: Stop Heating Now
           destructive: true
+    continue_on_error: true
   - repeat:
       while:
       - condition: template
         value_template: "{% set entities = [\n  'climate.rosa_thermostat', 'climate.nala_thermostat',\n
           \ 'climate.kitchen_thermostat', 'climate.bedroom_stat',\n  'climate.living_room_thermostat'\n]
           %}  {% set cold_rooms = entities | map('state_attr', 'current_temperature')
-          | map('float', 20) | select('lt', 12.5) | list %}  {{ repeat.index <= 3
+          | map('float', 20) | select('lt', 13.5) | list %}  {{ repeat.index <= 3
           and cold_rooms | length > 0 }}"
       sequence:
       - action: climate.set_temperature
@@ -174,44 +191,54 @@
           entity_id: climate.rosa_thermostat
         data:
           temperature: '{{ 20 if state_attr(''climate.rosa_thermostat'', ''current_temperature'')
-            | float(20) < 12.5 else 12 }}'
+            | float(20) < 13.5 else 12 }}'
+        continue_on_error: true
       - action: climate.set_temperature
         target:
           entity_id: climate.nala_thermostat
         data:
           temperature: '{{ 20 if state_attr(''climate.nala_thermostat'', ''current_temperature'')
-            | float(20) < 12.5 else 12 }}'
+            | float(20) < 13.5 else 12 }}'
+        continue_on_error: true
       - action: climate.set_temperature
         target:
           entity_id: climate.bedroom_stat
         data:
           temperature: '{{ 20 if state_attr(''climate.bedroom_stat'', ''current_temperature'')
-            | float(20) < 12.5 else 12 }}'
+            | float(20) < 13.5 else 12 }}'
+        continue_on_error: true
       - action: climate.set_temperature
         target:
           entity_id: climate.kitchen_thermostat
         data:
           temperature: '{{ 20 if state_attr(''climate.kitchen_thermostat'', ''current_temperature'')
-            | float(20) < 12.5 else 12 }}'
+            | float(20) < 13.5 else 12 }}'
+        continue_on_error: true
       - action: climate.set_temperature
         target:
           entity_id: climate.living_room_thermostat
         data:
           temperature: '{{ 20 if state_attr(''climate.living_room_thermostat'', ''current_temperature'')
-            | float(20) < 12.5 else 12 }}'
-      - action: switch.turn_on
-        target:
-          entity_id: switch.p304m_radiator
+            | float(20) < 13.5 else 12 }}'
+        continue_on_error: true
       - delay: 00:20:00
-  - action: scene.turn_on
-    target:
-      entity_id: scene.before_heating_boost
+  # Hold the boost for at least min_boost_seconds before restoring the
+  # snapshot, so a skipped zonal loop doesn't undo the Nest setpoint
+  # within seconds.
+  - delay: "{{ [0, (min_boost_seconds - (now().timestamp() - (boost_started | float(0)))) | int] | max }}"
+  # Release the flag before restoring the scene so a failing device cannot
+  # leave the boost permanently latched on and block future triggers.
   - action: input_boolean.turn_off
     target:
       entity_id: input_boolean.heating_boost_active
+  - action: scene.turn_on
+    target:
+      entity_id: scene.before_heating_boost
+    continue_on_error: true
   - action: switch.turn_off
     target:
       entity_id: switch.p304m_radiator
+    continue_on_error: true
   mode: single
 - id: '1767710307428'
   alias: 'Heating: Cancel Boost via Phone'

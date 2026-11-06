@@ -32,6 +32,7 @@ Google Home Dark:
   accent-climate: '#FF6B6B'
   accent-plugs: '#F4C430'
   accent-pihole: '#FF7B7B'
+  accent-server: '#A78BFA'
   accent-assist: '#4285F4'
 
   # Scene / quick-action accents
