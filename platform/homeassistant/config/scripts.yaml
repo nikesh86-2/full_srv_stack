@@ -11,7 +11,7 @@ toggle_heating:
       - climate.bedroom_stat
       - climate.kitchen_thermostat
       main_room: climate.living_room
-      main_temp: 19
+      main_temp: 17
       other_temp: 20
       off_temp: 12
   - variables:

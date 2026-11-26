@@ -118,11 +118,11 @@ sections:
             chips:
               # 🔋 Battery
               - type: template
-                entity: sensor.pixel_8_battery_level
-                content: "{{ states('sensor.pixel_8_battery_level') }}%"
+                entity: sensor.pixel_10_battery_level
+                content: "{{ states('sensor.pixel_10_battery_level') }}%"
                 icon: mdi:battery
                 icon_color: >
-                  {% set lvl = states('sensor.pixel_8_battery_level')|int(0) %}
+                  {% set lvl = states('sensor.pixel_10_battery_level')|int(0) %}
                   {% if lvl < 20 %} red
                   {% elif lvl < 50 %} orange
                   {% else %} green
@@ -130,16 +130,16 @@ sections:
 
               # ⚡ Battery state
               - type: template
-                entity: sensor.pixel_8_battery_state
-                content: "{{ states('sensor.pixel_8_battery_state') }}"
+                entity: sensor.pixel_10_battery_state
+                content: "{{ states('sensor.pixel_10_battery_state') }}"
                 icon: >
-                  {% if states('sensor.pixel_8_battery_state') == 'charging' %}
+                  {% if states('sensor.pixel_10_battery_state') == 'charging' %}
                     mdi:battery-charging
                   {% else %}
                     mdi:battery
                   {% endif %}
                 icon_color: >
-                  {% if states('sensor.pixel_8_battery_state') == 'charging' %}
+                  {% if states('sensor.pixel_10_battery_state') == 'charging' %}
                     green
                   {% else %}
                     disabled
@@ -147,12 +147,12 @@ sections:
 
               # 🔌 Charger type
               - type: template
-                entity: sensor.pixel_8_charger_type
+                entity: sensor.pixel_10_charger_type
                 content: >
-                  {% if states('sensor.pixel_8_charger_type') in ['unknown','unavailable'] %}
+                  {% if states('sensor.pixel_10_charger_type') in ['unknown','unavailable'] %}
                     On Battery
                   {% else %}
-                    {{ states('sensor.pixel_8_charger_type') }}
+                    {{ states('sensor.pixel_10_charger_type') }}
                   {% endif %}
                 icon: mdi:power-plug
               - type: template

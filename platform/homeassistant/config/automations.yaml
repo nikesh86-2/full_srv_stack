@@ -145,7 +145,7 @@
     target:
       entity_id: climate.living_room
     data:
-      temperature: 21
+      temperature: 18
     continue_on_error: true
   # Fire the radiator with the boost itself. It used to live inside the
   # cold-room repeat loop below, so any boost where no TRV was under 13.5C
@@ -155,7 +155,7 @@
     target:
       entity_id: switch.p304m_radiator
     continue_on_error: true
-  - action: notify.mobile_app_pixel_8
+  - action: notify.mobile_app_pixel_10
     data:
       title: "\U0001F525 Heating Master Boost"
       message: Boiler fired. Boosting cold rooms.
@@ -265,7 +265,7 @@
   - action: switch.turn_off
     target:
       entity_id: switch.p304m_radiator
-  - action: notify.mobile_app_pixel_8
+  - action: notify.mobile_app_pixel_10
     data:
       title: ✅ Boost Successfully Cancelled
       message: The boiler has been released and radiator turned off.
@@ -326,9 +326,9 @@
       no_motion_wait: 240
 - id: '1768283773824'
   alias: Kitchen night light
-  description: 'Bathroom night light: 10 PM to 11:30 PM for 5 minutes'
+  description: 'Kitchen night light: 10 PM to 11:30 PM for 5 minutes'
   triggers:
-  - entity_id: binary_sensor.bathroom_detector_motion
+  - entity_id: binary_sensor.kitchen_detector_motion
     from: 'off'
     to: 'on'
     trigger: state
